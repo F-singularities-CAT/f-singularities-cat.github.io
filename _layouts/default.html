@@ -16,7 +16,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href="{{ '/' | relative_url }}" aria-label="FSCA home"><img src="{{ '/assets/art/seal.svg' | relative_url }}" alt="" width="46" height="46">FSCA</a>
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.short_title }} home"><img src="{{ '/assets/art/seal.svg' | relative_url }}" alt="" width="46" height="46">{{ site.short_title }}</a>
       <nav id="nav" aria-label="Main">
         {% for link in site.data.navigation %}
         <a href="{{ link.path | relative_url }}"{% if page.section == link.key %} aria-current="{% if page.url == link.path %}page{% else %}true{% endif %}"{% endif %}>{{ link.label | escape }}</a>
@@ -31,7 +31,7 @@
   <main id="main" tabindex="-1">{{ content }}</main>
   <footer>
     <div class="wrap foot">
-      <div><a href="{{ '/' | relative_url }}" class="brand"><img src="{{ '/assets/art/seal.svg' | relative_url }}" alt="" width="39" height="39">FSCA</a>
+      <div><a href="{{ '/' | relative_url }}" class="brand"><img src="{{ '/assets/art/seal.svg' | relative_url }}" alt="" width="39" height="39">{{ site.short_title }}</a>
       <p>{{ site.title }}</p></div>
       <nav aria-label="Footer">{% for link in site.data.navigation %}<a href="{{ link.path | relative_url }}">{{ link.label | escape }}</a>{% endfor %}</nav>
     </div>
