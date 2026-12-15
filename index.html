@@ -15,6 +15,7 @@ description: Explore the research programs, reading materials, and open problems
     <img class="variety" src="{{ '/assets/art/variety.svg' | relative_url }}" fetchpriority="high" width="660" height="530" alt="">
   </div>
 </section>
+{% comment %}
 <section class="wrap home-section">
   <div class="section-heading"><h2>Research programs</h2>
   <a class="small-link" href="{{ '/research/' | relative_url }}">{% include icon.html name='grid' %}Program directory</a></div>
@@ -23,6 +24,7 @@ description: Explore the research programs, reading materials, and open problems
     {% for program in programs %}{% include program-link.html item=program %}{% endfor %}
   </div>
 </section>
+{% endcomment %}
 <section class="collections">
   <div class="wrap split">
     <div>
@@ -33,7 +35,7 @@ description: Explore the research programs, reading materials, and open problems
       <a class="button" href="{{ '/wiki/' | relative_url }}">Explore the Project Wiki</a>
     </div>
     <div class="jump-list">
-      {% for entry in site.data.navigation offset:2 limit:5 %}
+      {% for entry in site.data.navigation offset:1 limit:4 %}
       {% case entry.key %}
       {% when 'wiki' %}{% assign symbol = 'grid' %}{% assign line = 'Projects in progress and invitations to collaborate' %}
       {% when 'literature' %}{% assign symbol = 'papers' %}{% assign line = 'Research articles and preprints' %}
