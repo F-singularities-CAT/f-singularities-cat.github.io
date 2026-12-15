@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% include heading.html %}
+{% assign entries = site.records | where: 'section',page.section | sort: 'slug' | reverse %}
+{% if page.section == "people" %}{% assign entries = entries | sort: 'title' %}{% endif %}
+<div class="wrap section" data-catalog>
+  {% if entries.size > 0 %}{% include filters.html %}{% endif %}
+  <div class="split article">
+    <section>
+      <h2>{{ page.list_title }}</h2>
+      {% if entries.size == 0 %}
+      <div class="empty">
+        {% include icon.html name=page.icon %}
+        <h3>{{ page.pending }}</h3>
+        <p>{{ page.next }}</p>
+        <a class="button outline" href="{{ '/contribute/' | relative_url }}?type={{ page.section }}#submissions">{{ page.action }}</a>
+      </div>
+      {% else %}
+        {% for item in entries %}<div data-key="{{ item.slug }}">{% include row.html item=item %}</div>{% endfor %}
+      {% endif %}
+    </section>
+    <aside>{{ content }}
+      {% if entries.size > 0 %}<a class="side-link" href="{{ '/contribute/' | relative_url }}?type={{ page.section }}#submissions">{{ page.action }}</a>{% endif %}
+      {% if page.classes %}<a class="side-link" href="{{ '/contribute/#classifications' | relative_url }}">Editorial classifications</a>{% endif %}
+    </aside>
+  </div>
+</div>

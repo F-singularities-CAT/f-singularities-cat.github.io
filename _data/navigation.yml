@@ -1,0 +1,8 @@
+- {key: home,       label: Home,                   path: /}
+- {key: research,   label: Research Programs,      path: /research/}
+- {key: wiki,       label: Project Wiki,           path: /wiki/}
+- {key: literature, label: Literature,             path: /literature/}
+- {key: code,       label: "Lean Proofs & Code",    path: /code/}
+- {key: problems,   label: Open Problems,          path: /problems/}
+- {key: people,     label: People,                 path: /people/}
+- {key: contribute, label: Contribute,             path: /contribute/}

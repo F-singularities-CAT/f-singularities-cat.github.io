@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage{fsca}
+
+% Replace every prompt before release. For a manuscript, uncomment the next line.
+% \FSCAtemplatefalse
+\title{[Title of the survey]}
+\author{[Authors and affiliations]}
+\renewcommand{\FSCAtype}{Research survey}
+\renewcommand{\FSCAstatus}{[Editorial classification]}
+\renewcommand{\FSCAid}{[Permanent ID]}
+\renewcommand{\FSCAversion}{[Version]}
+\renewcommand{\FSCAdate}{[Revision date]}
+% Optional links. Supply permanent HTTPS addresses.
+% \renewcommand{\FSCArecord}{...}
+% \renewcommand{\FSCAsource}{...}
+
+\begin{document}
+\maketitle
+
+\begin{summary}
+Describe the audience and prerequisites. Name the motivating question
+and give the date through which you reviewed the literature.
+\end{summary}
+
+% For a longer survey, uncomment the next line and compile twice.
+% \tableofcontents
+
+\section{A guiding example}
+\begin{example}\label{ex:guide}
+Present a calculation that illustrates the central issue.
+\end{example}
+
+\section{Background and terminology}
+Explain how the terminology differs between the algebraic and geometric accounts.
+
+\begin{definition}
+Define the objects needed to interpret Example~\ref{ex:guide}.
+\end{definition}
+
+\section{Results and methods}
+State each result with its exact hypotheses and a precise reference
+such as \cite[Theorem number]{primary}. Separate published proofs from
+preprints and announcements. Specify the assumptions behind conditional
+consequences.
+
+\subsection{Returning to the example}
+Describe how the method applies to Example~\ref{ex:guide} and explain
+where the proof would require additional input in a more general setting.
+
+\section{Further reading}
+Recommend an introduction for newcomers and a technical reference for specialists.
+
+% Add acknowledgments here if applicable.
+\begin{thebibliography}{9}
+\bibitem{primary} [Authors]. \emph{[Title]}. [Venue or preprint, year, version
+and persistent link].
+\end{thebibliography}
+
+\section*{Revision history}
+\revision{\FSCAversion}{\FSCAdate}{[Changes in this version.]}
+% Retain earlier \revision entries below the newest one.
+\end{document}

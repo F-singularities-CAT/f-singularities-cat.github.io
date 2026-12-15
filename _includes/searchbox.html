@@ -1,0 +1,6 @@
+<form class="searchbox" role="search" action="{{ '/search/' | relative_url }}" method="get" data-search-form>
+  <button type="submit" aria-label="Search">{% include icon.html name="search" %}</button>
+  <input aria-label="Search the site" placeholder="Search topics, papers, and problems…" type="search" name="q" maxlength="200" autocomplete="off"{% if page.section == 'search' %} autofocus{% endif %}>
+  <kbd aria-hidden="true">/</kbd>
+  {% if page.section == 'home' %}<div hidden class="suggestions" aria-live="polite"></div>{% endif %}
+</form>

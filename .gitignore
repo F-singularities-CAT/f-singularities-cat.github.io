@@ -1,0 +1,14 @@
+_site/
+_preview/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+vendor/
+node_modules/
+.DS_Store
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.log

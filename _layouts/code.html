@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{% include heading.html %}
+{% assign projects = site.records | where: 'section','code' | sort: 'slug' | reverse %}
+<div class="wrap section" data-catalog>
+  {% if projects.size > 0 or site.data.mathlib.size > 0 %}{% include filters.html %}{% endif %}
+  <div class="split article">
+    <div class="code-lists">
+      {% if projects.size > 0 %}
+      <section data-group>
+        <h2>Community projects</h2>
+        {% for item in projects %}<div data-key="{{ item.slug }}">{% include row.html item=item %}</div>{% endfor %}
+      </section>
+      {% endif %}
+      {% if site.data.mathlib.size > 0 %}
+      <section data-group>
+        <h2>Selected proofs from mathlib</h2>
+        <p class="pending">These examples come from the Lean community’s mathematical library. Each source link opens the proof at a specific revision.</p>
+        {% for entry in site.data.mathlib %}
+        <article id="{{ entry.key }}" data-key="{{ entry.key }}" class="record mathlib-entry">
+          <h3><a href="{{ entry.source | escape }}">{{ entry.title | escape }}</a></h3>
+          <code>{{ entry.declaration | escape }}</code>
+          <div class="row-links">
+            <a href="{{ entry.source | escape }}">{% include icon.html name='code' %}Lean source</a>
+            <a href="{{ entry.docs | escape }}">Declaration in mathlib</a>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+      {% if projects.size == 0 %}<div data-intro class="empty">
+        <h2>Community projects</h2>
+        <p>No FSCA submissions are listed yet. We welcome completed proofs, formalizations in progress, and code for reproducing computations.</p>
+        <a class="text-link" href="{{ '/contribute/' | relative_url }}?type=code#submissions">Propose a project</a>
+      </div>{% endif %}
+    </div>
+    <aside>{{ content }}</aside>
+  </div>
+</div>

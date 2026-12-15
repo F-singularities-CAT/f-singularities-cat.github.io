@@ -1,0 +1,15 @@
+{% assign row = include.item %}
+<article class="record">
+  <div class="meta"><span>{{ row.status | escape }}</span> <span>{{ row.slug | escape }}</span>{% if row.versions.first %}<span>v{{ row.versions.first.version | escape }}</span>{% endif %}</div>
+  <h3><a href="{{ row.url | relative_url }}">{{ row.title | escape }}</a></h3>
+  {% if row.authors.size > 0 %}<p class="credit">{{ row.authors | join: ', ' | escape }}</p>{% endif %}
+  <p>{{ row.description | escape }}</p>
+  <div class="row-links">
+    <a href="{{ row.url | relative_url }}">{% if row.section == 'wiki' %}View project{% else %}View record{% endif %}</a>{% if row.status == 'Open to collaborators' %}<a href="{{ row.url | relative_url }}#join">Join project</a>{% endif %}
+    {% if row.versions.first %}<a href="{{ row.versions.first.pdf | relative_url }}">{% include icon.html name="papers" %}View PDF</a>{% endif %}
+    {% if row.versions.first.source %}<a href="{{ row.versions.first.source | relative_url }}">LaTeX source</a>{% endif %}
+    {% if row.section == 'code' %}<a href="{{ row.releases.first.url | escape }}">{% include icon.html name='code' %}View source</a>{% endif %}
+    {% if row.doi %}<a href="https://doi.org/{{ row.doi | escape }}">DOI</a>{% endif %}
+    {% if row.arxiv %}<a href="https://arxiv.org/abs/{{ row.arxiv | escape }}">arXiv</a>{% endif %}
+  </div>
+</article>

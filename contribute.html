@@ -1,0 +1,67 @@
+---
+layout: default
+title: Contribute
+section: contribute
+permalink: /contribute/
+description: Suggest a paper, contribute Lean proofs or code, propose an open problem, or correct an existing record.
+keywords: [submissions, email, GitHub, pull requests, editorial policy, permission, classification, corrections]
+---
+{% include heading.html %}
+<div class="wrap section split article">
+  <article class="prose">
+    <p>Looking for collaborators? <a href="{{ '/wiki/' | relative_url }}#list">List a project in the Project Wiki</a>.</p>
+    <h2 id="submissions">Prepare a submission</h2>
+    <p>Use this form to draft a message for the editors. You can copy it into an email or a GitHub pull request. The draft stays in your browser until you share it.</p>
+    <form class="draft" id="draft" hidden>
+      <label>Contribution type<select name="type">
+        <option value="literature">Literature reference</option>
+        <option value="code">Lean proof or research code</option>
+        <option value="problems">Open problem</option>
+        <option value="correction">Correction or update</option>
+        <option value="people">Directory or general inquiry</option>
+      </select></label>
+      <label>Research topic<select name="topic"><option value="">General or interdisciplinary</option>
+        {% assign topics = site.programs | sort: 'order' %}{% for t in topics %}<option value="{{ t.slug }}">{{ t.title | escape }}</option>{% endfor %}
+      </select></label>
+      <label class="full">Title or record identifier<input type="text" name="subject" maxlength="180" required></label>
+      <label class="full">Details and references<textarea name="message" rows="5" required maxlength="8000" aria-describedby="prompt"></textarea></label>
+      <p id="prompt" class="full"></p>
+      <button class="button full" type="submit">Prepare draft</button>
+    </form>
+    <div id="draft-output" hidden>
+      <h3>Submission draft</h3>
+      <pre id="message" tabindex="-1"></pre>
+      <div class="actions"><button class="button outline" hidden data-copy="message">{% include icon.html name="copy" %}Copy draft</button>
+        <button class="button outline" data-save="message" data-name="FSCA-submission.txt" hidden>Save draft</button>
+        {% if site.editorial_email != '' %}<a id="mailto" class="button" href="mailto:{{ site.editorial_email | escape }}">Open email</a>{% endif %}
+      </div>
+      <p>Check the draft before sending it. Attach PDFs and any source files separately. Copy long drafts into your email client if needed.</p>
+    </div>
+    <noscript>Use the instructions for email or a pull request. Include your title, topic, references, and any permissions.</noscript>
+    <h2 id="policy">Editorial policies</h2>
+    <p>Coordinating editors decide what appears on FSCA. Editors check the stated scope, attribution, sources, and permission to distribute files. Inclusion does not certify a proof or constitute peer review.</p>
+    <p>Credit the original authors and distinguish a published result from a preprint or announcement. Link to the source when redistribution rights are unclear. Do not submit confidential manuscripts or personal details without consent.</p>
+    <p>For a correction, include the record identifier, the affected version or page number, and a proposed change. Editors retain earlier versions and describe changes on the record.</p>
+    <h2 id="classifications">Editorial classifications</h2>
+    {% for entry in site.data.statuses %}<details><summary>{{ entry.label }}</summary><p>{{ entry.note }}</p></details>{% endfor %}
+  </article>
+  <aside>
+    <h2>Send to the editors</h2>
+    <h3>{% include icon.html name="mail" %}Email</h3>
+    <p>Send a short description, author credits, supporting links, and permission to post any attached files.</p>
+    {% if site.editorial_email != '' %}<a href="mailto:{{ site.editorial_email | escape }}">{{ site.editorial_email | escape }}</a>
+    {% else %}<p class="pending">Submission address pending</p>{% endif %}
+    <h3>{% include icon.html name="pr" %}GitHub pull request</h3>
+    <p>Use a new branch and follow the contribution guide. Add the draft to your pull request and request editorial review. Keep private information out of public submissions.</p>
+    {% if site.repository_url != '' %}
+      <a class="side-link" href="{{ site.repository_url | escape }}/blob/main/CONTRIBUTING.md">Contribution guide</a>
+      <a class="side-link" href="{{ site.repository_url | escape }}/compare">Start a pull request</a>
+    {% else %}<p class="pending">Public repository link pending</p>{% endif %}
+    <h3>{% include icon.html name="code" %}Lean proofs and code</h3>
+    <p>Link the repository and the exact revision. Describe the toolchain, dependencies, and steps to check the proof or reproduce the computation.</p>
+    <a class="side-link" href="{{ '/code/' | relative_url }}">Browse Lean proofs and code</a>
+    <h3>{% include icon.html name="papers" %}Preparing a submission</h3>
+    <p>For a paper or problem, include a readable PDF or a link to the original. You may also share LaTeX source.</p>
+    <a class="side-link" href="{{ '/templates/latex/v1.0/fsca-latex.zip' | relative_url }}">Download LaTeX templates (ZIP)</a>
+  </aside>
+</div>

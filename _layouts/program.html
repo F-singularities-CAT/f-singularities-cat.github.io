@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% assign parent = site.data.navigation | where: 'key','research' | first %}
+{% include heading.html parent=parent %}
+<div class="wrap section split article">
+  <article class="prose">
+    {{ content }}
+    <h2>Program contributions</h2>
+    {% assign count = 0 %}
+    {% for item in site.records %}
+    {% if item.topics contains page.slug %}{% assign count = count | plus: 1 %}{% include row.html item=item %}{% endif %}
+    {% endfor %}
+    {% if count == 0 %}<p class="pending">No community submissions have been listed for this program yet.</p>{% endif %}
+    <a class="text-link" href="{{ '/contribute/' | relative_url }}?topic={{ page.slug | uri_escape }}">Suggest a contribution</a>
+  </article>
+  <aside>
+    <img class="program-drawing" src="{{ '/assets/art/' | append: page.art | append: '.svg' | relative_url }}" width="225" height="172" alt="{{ page.art_alt | default: '' | escape }}">
+    {% assign proofs = site.data.mathlib | where_exp: 'item', 'item.topics contains page.slug' %}
+    {% if proofs.size > 0 %}
+    <h2>Lean proofs from mathlib</h2>
+    {% for proof in proofs %}<a class="side-link" href="{{ '/code/' | relative_url }}#{{ proof.key }}">{{ proof.title | escape }}</a>{% endfor %}
+    {% endif %}
+    <a class="side-link" href="{{ '/wiki/' | relative_url }}?topic={{ page.slug }}">Browse projects in this program</a>
+    <h2>Related program</h2>
+    {% assign ordered = site.programs | sort: 'order' %}
+    {% for other in ordered %}{% unless other.slug == page.slug %}
+    <a class="side-link" href="{{ other.url | relative_url }}">{{ other.title | escape }}</a>
+    {% endunless %}{% endfor %}
+    <a class="side-link" href="{{ '/search/' | relative_url }}?topic={{ page.slug | uri_escape }}">Search this topic</a>
+  </aside>
+</div>

@@ -1,0 +1,47 @@
+title: F-singularities and Commutative Algebra
+short_title: FSCA
+description: A collaborative research initiative in commutative algebra in prime and mixed characteristic.
+lang: en
+# Leave both empty for local testing. The Pages workflow supplies these at build time.
+url: "https://f-singularities-cat.github.io"
+baseurl: "/website"
+# Public contact details. Never put credentials in this file.
+editorial_email: "thomaspolstra@gmail.com"
+repository_url: "https://github.com/F-singularities-CAT/website"
+timezone: UTC
+encoding: utf-8
+markdown: kramdown
+kramdown:
+  math_engine: null
+  syntax_highlighter: null
+strict_front_matter: true
+liquid:
+  error_mode: strict
+collections:
+  programs:
+    output: true
+    permalink: /research/:name/
+  records:
+    output: true
+    permalink: /id/:path/
+defaults:
+  - scope: {path: "", type: programs}
+    values: {layout: program, section: research}
+  - scope: {path: "", type: records}
+    values: {layout: record}
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - Gemfile
+  - Gemfile.lock
+  - docs
+  - scripts
+  - templates/records
+  - templates/latex/README.md
+  - vendor
+  - node_modules
+  - .github
+  - .bundle
+  - .ruby-version
+  - .gitignore
+  - LICENSE

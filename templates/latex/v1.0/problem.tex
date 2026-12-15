@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage{fsca}
+
+% Replace every prompt before release. For a manuscript, uncomment the next line.
+% \FSCAtemplatefalse
+\title{[Short title of the problem]}
+\author{[Proposers and contributors]}
+\renewcommand{\FSCAtype}{Problem statement}
+\renewcommand{\FSCAstatus}{[Editorial classification]}
+\renewcommand{\FSCAid}{[Permanent ID]}
+\renewcommand{\FSCAversion}{[Version]}
+\renewcommand{\FSCAdate}{[Revision date]}
+% Optional links. Supply permanent HTTPS addresses.
+% \renewcommand{\FSCArecord}{...}
+% \renewcommand{\FSCAsource}{...}
+
+\begin{document}
+\maketitle
+
+\begin{summary}
+Explain the motivation for this question and identify its original source.
+Credit the person who posed the problem separately from the person who
+prepared this account, if applicable.
+\end{summary}
+
+\section{Formulation}
+Fix the ambient category, characteristic and finiteness assumptions.
+Make each quantifier explicit and record any dependence of constants.
+
+% For a conjecture, use the conjecture environment in place of question.
+\begin{question}\label{q:main}
+State the central question in a form that a reader can quote independently.
+\end{question}
+
+\section{Context and evidence}
+\begin{example}
+Describe a test case for Question~\ref{q:main}. Give enough detail to
+check the calculation and explain why it is instructive.
+\end{example}
+
+\section{Known cases and obstacles}
+Identify the special cases covered by the literature \cite{primary}.
+Indicate which assumptions are essential to existing arguments and the
+first case those arguments leave unsettled.
+
+\section{Progress and attribution}
+Date each update and link the supporting reference. For a proposed solution,
+specify the version and exact location of the argument. Preserve the original
+formulation and document any subsequent correction.
+
+% Add acknowledgments here if applicable.
+\begin{thebibliography}{9}
+\bibitem{primary} [Authors]. \emph{[Title]}. [Venue or preprint, year, version
+and persistent link].
+\end{thebibliography}
+
+\section*{Revision history}
+\revision{\FSCAversion}{\FSCAdate}{[Changes in this version.]}
+% Retain earlier \revision entries below the newest one.
+\end{document}

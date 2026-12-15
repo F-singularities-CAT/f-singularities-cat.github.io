@@ -1,0 +1,24 @@
+{% assign newest = page.releases.first %}
+<div class="actions">
+  <a class="button" href="{{ newest.url | escape }}">{% include icon.html name="code" %}View source</a>
+  <a class="button outline" href="{{ page.project_url | escape }}">Project repository</a>
+</div>
+{% if page.declarations.size > 0 %}
+<h2>Lean declarations</h2>
+<ul>{% for decl in page.declarations %}<li><code>{{ decl | escape }}</code></li>{% endfor %}</ul>
+{% endif %}
+<h2 id="code-history">Code revisions</h2>
+{% for release in page.releases %}
+<section class="version">
+  <h3><a href="{{ release.url | escape }}"><code>{{ release.revision | escape }}</code></a>{% if forloop.first %} <span>Current</span>{% endif %}</h3>
+  <time datetime="{{ release.released }}">{{ release.released | date_to_long_string }}</time>
+  {% if release.changes %}<p>{{ release.changes | escape }}</p>{% endif %}
+  <dl>
+    <dt>Toolchain</dt><dd>{{ release.toolchain | escape }}</dd>
+    {% if release.dependencies %}<dt>Dependencies</dt><dd>{{ release.dependencies | escape }}</dd>{% endif %}
+    <dt>How to check this revision</dt>
+    <dd><pre id="check-{{ forloop.index }}">{{ release.check | escape }}</pre>
+    <button type="button" class="button outline" hidden data-copy="check-{{ forloop.index }}">Copy instructions</button></dd>
+  </dl>
+</section>
+{% endfor %}

@@ -1,0 +1,34 @@
+% Compile with pdfLaTeX. Each picture produces one page.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{153B59}
+\definecolor{ochre}{HTML}{96691F}
+\tikzset{
+  program/.style={x=1bp,y=1bp,text=ink,inner sep=0pt,outer sep=0pt,
+    every node/.style={font=\Large,anchor=base}},
+  map/.style={draw=ochre,line width=.72bp,line cap=round,
+    -{Straight Barb[length=3.2bp,width=3.9bp]}}
+}
+\begin{document}
+% Frobenius on a ring of prime characteristic.
+\begin{tikzpicture}[program]
+  \path[use as bounding box] (0,-1.5) rectangle (60,44.5);
+  \node at (9,25) {$R$};
+  \node at (51,25) {$R$};
+  \draw[map] (18,28.7) -- (42,28.7);
+  \node[text=ochre] at (30,31.5) {$\scriptstyle F$};
+  \node at (9,7) {$x$};
+  \node at (51,7) {$x^p$};
+  \draw[map] (18,10.7) -- (42,10.7);
+  \draw[ochre,line width=.72bp,line cap=round] (18,8.4) -- (18,13);
+\end{tikzpicture}
+% An R^+-algebra B and the test ideal for the pair relative to B.
+\begin{tikzpicture}[program]
+  \path[use as bounding box] (0,-1.5) rectangle (60,44.5);
+  \node at (12,25) {$R^+$};
+  \node at (51,25) {$B$};
+  \draw[map] (24,28.7) -- (42,28.7);
+  \node at (30,7) {$\tau_{\textcolor{ochre}{B}}(R,\Delta)$};
+\end{tikzpicture}
+\end{document}

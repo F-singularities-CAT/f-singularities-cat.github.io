@@ -1,0 +1,19 @@
+# External references. The pinned source link takes readers straight to the proof.
+- key: mathlib-frobenius
+  title: Iterates of the Frobenius endomorphism
+  declaration: iterateFrobenius_eq_pow
+  topics: [f-singularities]
+  docs: https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Frobenius.html#iterateFrobenius_eq_pow
+  source: https://github.com/leanprover-community/mathlib4/blob/c023b122913af98d2d33f8f20ace221de3b6688b/Mathlib/Algebra/CharP/Frobenius.lean#L43
+- key: mathlib-height
+  title: Krull’s height theorem for finitely generated ideals
+  declaration: Ideal.height_le_card_of_mem_minimalPrimes_span_finset
+  topics: []
+  docs: https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Ideal/KrullsHeightTheorem.html#Ideal.height_le_card_of_mem_minimalPrimes_span_finset
+  source: https://github.com/leanprover-community/mathlib4/blob/81afe3a0946c01d15986110352287a067ed4f2e4/Mathlib/RingTheory/Ideal/KrullsHeightTheorem.lean#L237
+- key: mathlib-dimension
+  title: Krull dimension of a polynomial ring over a Noetherian ring
+  declaration: Polynomial.ringKrullDim_of_isNoetherianRing
+  topics: []
+  docs: https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/KrullDimension/Polynomial.html#Polynomial.ringKrullDim_of_isNoetherianRing
+  source: https://github.com/leanprover-community/mathlib4/blob/22722ddbd2e0e2cc549ea65e6de6007ccc22644d/Mathlib/RingTheory/KrullDimension/Polynomial.lean#L112

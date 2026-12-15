@@ -1,0 +1,19 @@
+<div class="filters" data-filters hidden>
+  {% unless page.section == 'search' %}<label class="filter-query"><span class="sr">Search this section</span>{% include icon.html name="search" %}<input type="search" name="q" maxlength="200" placeholder="Search this section" autocomplete="off"></label>{% endunless %}
+  {% assign programs = site.programs | sort: 'order' %}
+  <label><span class="sr">Topic</span><select name="topic"><option value="">All topics</option>
+    {% for prog in programs %}<option value="{{ prog.slug }}">{{ prog.title | escape }}</option>{% endfor %}
+  </select></label>
+  {% if page.section == 'search' %}
+  <label><span class="sr">Section</span><select name="area"><option value="">All sections</option>
+    {% for item in site.data.navigation %}<option value="{{ item.key }}">{{ item.label | escape }}</option>{% endfor %}
+  </select></label>{% endif %}
+  {% unless page.section == 'research' or page.section == 'people' %}
+  <label><span class="sr">Editorial classification</span><select name="status"><option value="">{% if page.section == 'wiki' %}All project statuses{% else %}All classifications{% endif %}</option>
+    {% for entry in site.data.statuses %}{% if page.section == 'search' or page.classes contains entry.label %}<option>{{ entry.label }}</option>{% endif %}{% endfor %}
+  </select></label>
+  {% endunless %}
+  <button class="reset" type="button" disabled>Reset</button>
+</div>
+<p role="status" data-count class="count" hidden></p>
+<div hidden class="empty" data-empty><h2>No matches</h2><p>Try another term or clear the filters.</p><button class="button outline" data-clear>Clear filters</button></div>

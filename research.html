@@ -1,0 +1,17 @@
+---
+layout: default
+title: Research Programs
+section: research
+permalink: /research/
+description: Explore two programs in commutative algebra in prime and mixed characteristic.
+---
+{% include heading.html %}
+<div class="wrap section">
+  <h2 class="sr">Program directory</h2>
+  <div class="program-grid directory">
+    {% assign programs = site.programs | sort: 'order' %}
+    {% for program in programs %}
+    {% include program-link.html item=program %}
+    {% endfor %}
+  </div>
+</div>

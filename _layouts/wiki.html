@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{% include heading.html %}
+{% assign entries = site.records | where: 'section', 'wiki' | sort: 'updated' | reverse %}
+<div class="wrap section">
+  <div class="section-heading"><h2>Project directory</h2><a href="#list" class="button">List a project</a></div>
+  {% if entries.size > 0 %}
+  {% include filters.html %}
+  {% for item in entries %}<div data-key="{{ item.slug }}">{% include row.html item=item %}</div>{% endfor %}
+  {% else %}
+  <div class="empty"><h3>No projects listed yet</h3><p>Approved projects will appear here. You can prepare the first listing below.</p></div>
+  {% endif %}
+  <div class="split article wiki-form">
+    <article class="prose">
+      <h2 id="list">List a project</h2>
+      <p>Describe the question and the next step someone could take. Everything you include will be public after review. Only list people who have agreed to appear.</p>
+      <noscript>Use the Markdown template in the repository under templates/records/project.md and submit it to the editors.</noscript>
+      <form class="draft" id="listing" hidden data-last="{% assign last = entries | sort: 'slug' | last %}{{ last.slug | split: '-' | last | default: '0' }}">
+        <label class="full">Project title<input required name="title" maxlength="140"></label>
+        <label>Coordinator<input name="organizer" required maxlength="120"></label>
+        <label>Research program<select name="topics">{% assign programs = site.programs | sort: 'order' %}{% for p in programs %}<option value="{{ p.slug }}">{{ p.title }}</option>{% endfor %}<option value="f-singularities,mixed-characteristic">Both programs</option></select></label>
+        <label class="full">Research question and current progress<textarea name="description" required rows="4" maxlength="900"></textarea></label>
+        <label class="full">Next steps and expertise needed<textarea name="needs" required rows="3" maxlength="500"></textarea></label>
+        <label class="full">Other team members (one name per line, optional)<textarea name="members" rows="2" maxlength="500"></textarea></label>
+        <label>Status<select name="status">{% for s in page.classes %}<option>{{ s }}</option>{% endfor %}</select></label>
+        <label>Last updated<input type="date" name="updated" required></label>
+        <p class="full">For open projects, provide a public email address or an HTTPS sign-up link. A link takes priority.</p>
+        <label>Public email<input name="contact" type="email"></label>
+        <label>Sign-up link<input name="join_url" type="url" pattern="https://.+" placeholder="https://"></label>
+        <button class="button full">Preview listing</button>
+      </form>
+      <section hidden id="proposal" tabindex="-1">
+        <div class="record"><div class="kicker">Private preview</div><h3 id="sample-title"></h3><p id="sample-details"></p><p id="sample-summary"></p><p id="sample-needs"></p><a class="button outline" id="sample-join">Test join link</a></div>
+        <h3>Submit for editorial review</h3>
+        <p>Your draft stays in this browser. Download the Markdown and send it to the editors, or copy it into a new file in the repository’s _records folder and open a pull request. Editors confirm the identifier before publication.</p>
+        <div class="actions">
+          <button hidden class="button" data-save="markdown" id="download">Download Markdown</button>
+          <button hidden class="button outline" data-copy="markdown">Copy Markdown</button>
+          {% if site.editorial_email != '' %}<a class="button outline" href="mailto:{{ site.editorial_email }}?subject=FSCA%20project%20listing">Email editors (attach file)</a>{% endif %}
+          {% if site.repository_url != '' %}<a class="button outline" id="new-file" data-root="{{ site.repository_url | escape }}">Create file on GitHub</a>{% endif %}
+        </div>
+        {% if site.repository_url == '' and site.editorial_email == '' %}<p>Submission links will appear when the editors configure the site. Save your file for now.</p>{% endif %}
+        <details><summary>Markdown source</summary><pre id="markdown"></pre></details>
+      </section>
+    </article>
+    <aside>
+      <h2>Join a project</h2>
+      <p>Choose a listing marked <strong>Open to collaborators</strong>. Select <strong>Join project</strong> to write to its coordinator or use the team’s sign-up form.</p>
+      <p>Introduce yourself and mention which next step interests you. The coordinator confirms participation and asks before listing your name.</p>
+      <h2>Update a page</h2>
+      <p>Use the edit or correction link on the project page. Include the project identifier and any changes to its status, roster, or goals. Editors review every change.</p>
+    </aside>
+  </div>
+</div>
+<script defer src="{{ '/assets/js/wiki.js' | relative_url }}"></script>

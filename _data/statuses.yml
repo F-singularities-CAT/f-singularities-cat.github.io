@@ -1,0 +1,34 @@
+- label: Published result
+  note: The record cites the published version of an article.
+- label: Preprint result
+  note: The authors have shared a public manuscript. Consult the cited version.
+- label: Announced result
+  note: The authors have announced a result and a public proof is pending.
+- label: Conditional result
+  note: The conclusion depends on additional assumptions identified in the record.
+- label: Conjecture
+  note: A proposed statement awaits a proof or counterexample.
+- label: Open problem
+  note: The question remains unresolved in the stated generality.
+- label: Partial progress
+  note: The record identifies which cases have been addressed and which remain open.
+- label: Resolved
+  note: The record links to a solution and retains the original question.
+- label: Expository material
+  note: This material provides background, examples, or a guide to the literature.
+- label: Directory entry
+  note: A public profile included with the participant’s permission.
+- label: Lean proof
+  note: The contributor reports a completed formalization for the named declarations at the cited revision. The entry identifies the source and how to check it.
+- label: Lean work in progress
+  note: The formalization is incomplete. Consult the record for the remaining steps and assumptions.
+- label: Research code
+  note: Software, scripts, or notebooks support a mathematical computation or experiment.
+- label: Open to collaborators
+  note: The coordinator welcomes requests to join.
+- label: Active
+  note: Work is underway with the current team.
+- label: Paused
+  note: The team has put work on hold.
+- label: Completed
+  note: Work has concluded. This page remains available for reference.

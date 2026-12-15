@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{% assign parent = site.data.navigation | where: 'key', page.section | first %}
+{% assign classification = site.data.statuses | where: 'label', page.status | first %}
+{% assign current = page.versions.first %}
+{% include heading.html parent=parent %}
+<div class="wrap section split article">
+  <article class="prose">
+    {% if page.section == 'wiki' %}{% include project.html %}{% elsif page.authors.size > 0 %}<p class="authors">{{ page.authors | join: ', ' | escape }}</p>{% endif %}
+    {% if page.citation %}<p>{{ page.citation | escape }}</p>{% endif %}
+    {% if current %}<div class="actions"><a class="button" href="{{ current.pdf | relative_url }}">{% include icon.html name="papers" %}View PDF · v{{ current.version | escape }}</a>
+      {% if current.source %}<a class="button outline" href="{{ current.source | relative_url }}">LaTeX source</a>{% endif %}</div>{% endif %}
+    {{ content }}
+    {% if page.section == 'code' %}{% include code-releases.html %}{% endif %}
+    {% if page.arxiv or page.doi or page.links.size > 0 %}
+    <h2>References and links</h2>
+    <ul>{% if page.doi %}<li><a href="https://doi.org/{{ page.doi | escape }}">DOI {{ page.doi | escape }}</a></li>{% endif %}
+    {% if page.arxiv %}<li><a href="https://arxiv.org/abs/{{ page.arxiv | escape }}">arXiv {{ page.arxiv | escape }}</a> · <a href="https://arxiv.org/pdf/{{ page.arxiv | escape }}">PDF</a></li>{% endif %}
+    {% for entry in page.links %}<li><a href="{{ entry.url | escape }}">{{ entry.label | escape }}</a></li>{% endfor %}</ul>{% endif %}
+    {% if page.bibtex %}<details><summary>BibTeX</summary><pre id="citation">{{ page.bibtex | escape }}</pre>
+      <button hidden class="button outline" data-copy="citation">Copy BibTeX</button> <button hidden class="button" data-save="citation" data-name="{{ page.slug }}.bib">Download .bib</button></details>{% endif %}
+    {% if current %}
+    <h2 id="history">Version history</h2>
+    {% for rev in page.versions %}<section class="version" id="v{{ rev.version | escape }}">
+      <h3>Version {{ rev.version | escape }}{% if forloop.first %} <span>Current</span>{% endif %}</h3>
+      <time datetime="{{ rev.released }}">{{ rev.released | date_to_long_string }}</time>
+      <p>{{ rev.changes | escape }}</p>
+      <div class="row-links"><a href="{{ rev.pdf | relative_url }}">PDF</a>{% if rev.source %}<a href="{{ rev.source | relative_url }}">LaTeX source</a>{% endif %}<a href="#v{{ rev.version | escape }}">Version link</a></div>
+    </section>{% endfor %}
+    {% endif %}
+  </article>
+  <aside>
+    <h2>Record details</h2>
+    <dl><dt>Permanent identifier</dt><dd><a href="{{ page.url | relative_url }}">{{ page.slug }}</a></dd>
+    <dt>Classification</dt><dd>{{ page.status | escape }}<p>{{ classification.note }}</p></dd>
+    {% if page.topics.size > 0 %}<dt>Topics</dt><dd>{% for key in page.topics %}{% assign prog = site.programs | where: 'slug', key | first %}<a class="side-link" href="{{ prog.url | relative_url }}">{{ prog.title | escape }}</a>{% endfor %}</dd>{% endif %}</dl>
+    <a href="{{ '/contribute/' | relative_url }}?record={{ page.slug }}#submissions">Suggest a correction</a>
+  </aside>
+</div>

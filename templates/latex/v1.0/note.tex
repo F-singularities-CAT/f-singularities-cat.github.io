@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage{fsca}
+
+% Replace every prompt before release. For a manuscript, uncomment the next line.
+% \FSCAtemplatefalse
+\title{[Title of the mathematical note]}
+\author{[Authors and affiliations]}
+\renewcommand{\FSCAtype}{Mathematical note}
+\renewcommand{\FSCAstatus}{[Editorial classification]}
+\renewcommand{\FSCAid}{[Permanent ID]}
+\renewcommand{\FSCAversion}{[Version]}
+\renewcommand{\FSCAdate}{[Revision date]}
+% Optional links. Supply permanent HTTPS addresses.
+% \renewcommand{\FSCArecord}{...}
+% \renewcommand{\FSCAsource}{...}
+
+\begin{document}
+\maketitle
+
+\begin{summary}
+Explain the purpose of the note, the hypotheses needed for the main argument
+and where a reader can find the complete proof.
+\end{summary}
+
+\section{Setting and notation}
+Specify the base field or local ring, the characteristic and the conventions
+for divisors, modules or schemes used below.
+
+\begin{definition}
+Introduce the key object and describe any choices involved in its construction.
+\end{definition}
+
+\section{Main statement}
+\begin{theorem}\label{thm:main}
+Give the precise statement. For a result due to others, credit the authors and
+cite the theorem number in the relevant version of their paper \cite{primary}.
+\end{theorem}
+
+\begin{lemma}\label{lem:step}
+Isolate the step in the proof where a particular hypothesis is needed.
+\end{lemma}
+
+\begin{proofsketch}
+Explain how Lemma~\ref{lem:step} enters the proof of Theorem~\ref{thm:main}.
+Identify any omitted steps and record all external inputs.
+\end{proofsketch}
+
+\section{An example}
+\begin{example}
+Choose a concrete ring. Check the hypotheses and work through the conclusion.
+Discuss what changes when one of the hypotheses is dropped.
+\end{example}
+
+% Add acknowledgments here if applicable.
+\begin{thebibliography}{9}
+\bibitem{primary} [Authors]. \emph{[Title]}. [Venue or preprint, year, version
+and persistent link].
+\end{thebibliography}
+
+\section*{Revision history}
+\revision{\FSCAversion}{\FSCAdate}{[Changes in this version.]}
+% Retain earlier \revision entries below the newest one.
+\end{document}

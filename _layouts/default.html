@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if page.section == 'home' %}{{ site.title | escape }}{% else %}{{ page.title | escape }}{% endif %} · {{ site.short_title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="theme-color" content="#0c263f">
+  {% if site.url != '' %}<link rel="canonical" href="{{ page.url | absolute_url | escape }}">{% endif %}
+  <link rel="icon" href="{{ '/assets/art/seal.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" as="font" href="{{ '/assets/fonts/stix-two-text-latin-400-normal.woff2' | relative_url }}" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</head>
+<body data-index="{{ '/search-index.json' | relative_url }}" data-section="{{ page.section | escape }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="FSCA home"><img src="{{ '/assets/art/seal.svg' | relative_url }}" alt="" width="46" height="46">FSCA</a>
+      <nav id="nav" aria-label="Main">
+        {% for link in site.data.navigation %}
+        <a href="{{ link.path | relative_url }}"{% if page.section == link.key %} aria-current="{% if page.url == link.path %}page{% else %}true{% endif %}"{% endif %}>{{ link.label | escape }}</a>
+        {% endfor %}
+      </nav>
+      <div class="mast-tools">
+        <a class="magnifier" href="{{ '/search/' | relative_url }}" aria-label="Search the site" title="Search the site (/)">{% include icon.html name="search" %}</a>
+        <button class="menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false" hidden><span>{% include icon.html name="menu" %}</span><span>{% include icon.html name="close" %}</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">{{ content }}</main>
+  <footer>
+    <div class="wrap foot">
+      <div><a href="{{ '/' | relative_url }}" class="brand"><img src="{{ '/assets/art/seal.svg' | relative_url }}" alt="" width="39" height="39">FSCA</a>
+      <p>{{ site.title }}</p></div>
+      <nav aria-label="Footer">{% for link in site.data.navigation %}<a href="{{ link.path | relative_url }}">{{ link.label | escape }}</a>{% endfor %}</nav>
+    </div>
+    <div class="wrap foot-bottom"><a href="{{ '/contribute/#policy' | relative_url }}">Editorial policies</a>
+      <a href="{{ '/contribute/#submissions' | relative_url }}">Contact the editors</a>
+      {% if site.repository_url != '' %}<a href="{{ site.repository_url | escape }}">GitHub</a>{% endif %}
+      <a href="{{ '/search/' | relative_url }}">Search</a>
+    </div>
+  </footer>
+</body>
+</html>

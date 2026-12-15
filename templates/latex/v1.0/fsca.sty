@@ -1,0 +1,96 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fsca}[FSCA mathematical documents]
+\RequirePackage[letterpaper,margin=1.16in,top=1.18in,bottom=1.13in,
+  headheight=19pt,headsep=26pt,footskip=34pt]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{mathpazo}
+\RequirePackage[scaled=.91]{helvet}
+\RequirePackage{microtype,xcolor,fancyhdr,titlesec}
+\definecolor{agNavy}{HTML}{122F47}
+\definecolor{agGold}{HTML}{86632D}
+\definecolor{agIvory}{HTML}{F7F4EB}
+\definecolor{agSlate}{HTML}{41576B}
+\RequirePackage[colorlinks,linkcolor=agNavy,citecolor=agGold,urlcolor=agSlate,
+  bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\urlstyle{same}
+\linespread{1.115}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.0pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+
+% Leave template mode on for blank samples. Use \FSCAtemplatefalse in a manuscript.
+\newif\ifFSCAtemplate
+\FSCAtemplatetrue
+\newcommand{\FSCAtype}{Mathematical note}
+\newcommand{\FSCAstatus}{[Editorial classification]}
+\newcommand{\FSCAid}{[Permanent ID]}
+\newcommand{\FSCAversion}{[Version]}
+\newcommand{\FSCAdate}{[Revision date]}
+\newcommand{\FSCArecord}{}
+\newcommand{\FSCAsource}{}
+
+\newcommand{\FSCAempty}{}
+\newcommand{\FSCAlabel}[1]{{\sffamily\bfseries\footnotesize\textls[90]{#1}}}
+\newcommand{\FSCAdivider}{\enspace{\color{agGold}\textperiodcentered}\enspace}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{{\color{agNavy}\large\bfseries FSCA}}
+\fancyhead[R]{{\color{agSlate}\sffamily\footnotesize
+  F-singularities and Commutative Algebra}}
+\fancyfoot[L]{{\color{agSlate}\sffamily\footnotesize
+  \ifFSCAtemplate Template preview\else\FSCAid\fi\FSCAdivider\FSCAtype}}
+\fancyfoot[R]{{\color{agNavy}\sffamily\small\thepage}}
+\renewcommand{\headrule}{{\color{agGold}\hrule height .65pt width\headwidth}}
+\renewcommand{\footrule}{{\color{agGold}\hrule height .35pt width\headwidth\vskip 6pt}}
+\renewcommand{\footrulewidth}{.35pt}
+
+\renewcommand{\maketitle}{%
+  \hypersetup{pdftitle={\@title},pdfauthor={\ifFSCAtemplate\else\@author\fi},
+    pdfsubject={\ifFSCAtemplate Template preview\else\FSCAstatus\fi}}%
+  \begingroup
+  \setlength{\parindent}{0pt}\raggedright
+  {\color{agGold}\FSCAlabel{\ifFSCAtemplate TEMPLATE\FSCAdivider\fi
+    \MakeUppercase{\FSCAtype}}\par}
+  \vspace{5pt}
+  {\color{agNavy}\fontsize{25}{29}\selectfont\@title\par}
+  \vspace{3pt}
+  {\color{agSlate}\@author\par}
+  \vspace{9pt}
+  \setlength{\fboxsep}{8pt}
+  \colorbox{agIvory}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+     \raggedright\color{agNavy}\sffamily\small
+     \FSCAid\FSCAdivider\FSCAversion\FSCAdivider\FSCAdate
+     \FSCAdivider\FSCAstatus
+     \ifx\FSCArecord\FSCAempty\else\FSCAdivider\href{\FSCArecord}{Record}\fi
+     \ifx\FSCAsource\FSCAempty\else\FSCAdivider\href{\FSCAsource}{Source}\fi}}\par
+  \endgroup
+  \vspace{7pt}
+}
+\titleformat{\section}{\large\bfseries\color{agNavy}}
+   {\color{agGold}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{17pt plus 3pt minus 2pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{agNavy}}
+   {\color{agGold}\thesubsection}{.7em}{}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{2pt}
+\newtheoremstyle{agResult}{7pt}{6pt}{\itshape}{}{\color{agNavy}\bfseries}{.}{.5em}{}
+\newtheoremstyle{agText}{7pt}{6pt}{}{}{\color{agNavy}\bfseries}{.}{.5em}{}
+\theoremstyle{agResult}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{agText}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newenvironment{summary}{\par\noindent\textcolor{agNavy}{\textbf{Summary.}}\enspace}{\par}
+\newenvironment{proofsketch}{\par\noindent\textit{Proof sketch.}\enspace}{\par}
+\newcommand{\revision}[3]{\par\noindent{\color{agSlate}\small\sffamily
+  \textbf{#1}\FSCAdivider#2}\qquad #3\par}
+\endinput
