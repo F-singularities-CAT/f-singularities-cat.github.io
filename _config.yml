@@ -6,7 +6,7 @@ lang: en
 url: "https://f-singularities-cat.github.io"
 baseurl: "/website"
 # Public contact details. Never put credentials in this file.
-editorial_email: "thomaspolstra@gmail.com"
+editorial_email: "tmpolstra@ua.edu"
 repository_url: "https://github.com/F-singularities-CAT/website"
 timezone: UTC
 encoding: utf-8
