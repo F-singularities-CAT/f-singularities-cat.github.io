@@ -1,3 +1,4 @@
+
 # frozen_string_literal: true
 
 # Usage: bundle exec ruby scripts/check_site.rb [output-directory] [base-path]
@@ -8,7 +9,7 @@ require "pathname"
 require "set"
 require "uri"
 
-PAGES = %w[/ /wiki/ /research/ /literature/ /code/ /problems/ /people/
+PAGES = %w[/ /wiki/ /literature/ /problems/ /people/
            /contribute/ /search/ /404.html].freeze
 ROOT = Pathname.new(ARGV.fetch(0, "_site")).expand_path
 BASE = ARGV.fetch(1, "").sub(%r{/+\z}, "")
@@ -100,6 +101,7 @@ begin
       next
     end
     target = check_link.call("/search-index.json", row["url"], index: true)
+
     # Selected mathlib declarations have unique anchors on a shared directory page.
     if target && row["external"] && target == "/code/index.html"
       target += "#" + URI.parse(row["url"]).fragment.to_s
@@ -110,9 +112,14 @@ rescue JSON::ParserError, Errno::ENOENT => e
   abort "Cannot read search-index.json (#{e.message})"
 end
 
-collections = anchors.keys.grep(%r{\A/(id|research)/[^/]+/index\.html\z})
-errors << "/code/ is missing from search-index.json" unless indexed.include?("/code/index.html")
-(collections - indexed.to_a).each { |page| errors << "#{page} is missing from search-index.json" }
+# Research Programs and Lean Proofs & Code are temporarily suppressed.
+# Require permanent record pages to appear in the search index.
+collections = anchors.keys.grep(%r{\A/id/[^/]+/index\.html\z})
+
+(collections - indexed.to_a).each do |page|
+  errors << "#{page} is missing from search-index.json"
+end
+
 abort errors.uniq.join("\n") unless errors.empty?
 puts "Checked #{anchors.size} HTML pages, #{links.size} links and #{indexed.size} search entries."
-puts "All #{collections.size} research programs and records appear in the search index."
+puts "All #{collections.size} records appear in the search index."
