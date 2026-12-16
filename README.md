@@ -6,15 +6,15 @@ FSCA is a collaborative research website built with Jekyll 4, Markdown, and YAML
 
 If you downloaded the release ZIP, extract the entire folder and double-click **`_preview/index.html`**. This is a portable snapshot of the built site. Its relative links and embedded search index work without a web server. Keep the folder intact. The top-level `index.html` is a Jekyll source template.
 
-Explore **F-singularities and tight closure** and **Mixed Characteristic Singularities**. Open **_preview/wiki/index.html** to prepare a listing or browse projects. See [Project Wiki](docs/WIKI.md) for the review process.
+Open **_preview/wiki/index.html** to view **F-regularity and finite generation of divisorial algebras**. See the [Project Wiki guide](docs/WIKI.md) for uploading files and editing descriptions.
 
 Open **`_preview/code/index.html`** for **Lean Proofs & Code**. Try searching for `iterateFrobenius_eq_pow` or filtering by **F-singularities and tight closure**. The three mathlib examples are external references. Their source and documentation links require an internet connection. Community projects can be added with the [code template](templates/records/code.md).
 
 ## Publish the first release
 
 1. Follow [Deployment](docs/DEPLOYMENT.md) to create the GitHub repository, protect the main branch, and enable the GitHub Actions source for Pages. Include the hidden `.github` folder, `.ruby-version`, and `.gitignore`.
-2. Set `editorial_email` and `repository_url` in [the site configuration](_config.yml) when you have public contact details. Blank values display pending notices. Submission drafts can still be copied or saved locally.
-3. Review the program names, descriptions, and [editorial policies](contribute.html). Confirm the editors and assign their GitHub permissions separately.
+2. Set `editorial_email` and `repository_url` in [the site configuration](_config.yml) when you have public contact details. The site uses these values for contact and repository links.
+3. Review the program names, descriptions, and [contribution guide](CONTRIBUTING.md). Confirm the editors and assign their GitHub permissions separately.
 4. Merge through editorial review. The workflow checks the site and publishes only the built files. Configure your verified domain in Pages settings and rerun the workflow.
 
 ## Edit and preview
@@ -39,6 +39,7 @@ Visit [the local site](http://127.0.0.1:4000/). The last two commands are indepe
 | --- | --- |
 | Add a reference, proof, code project, problem, or profile | [Maintainer guide](docs/MAINTAINERS.md) and [record templates](templates/records/) |
 | Submit a correction or a paper | [Contribution guide](CONTRIBUTING.md) |
+| Upload wiki files or edit their descriptions | [Project Wiki guide](docs/WIKI.md) |
 | Typeset a document | [LaTeX instructions](templates/latex/README.md) and [version 1.0](templates/latex/v1.0/) |
 | Edit the two research programs | [Program descriptions](_programs/) |
 | Update the Frobenius and BCM illustrations | [Diagram sources and instructions](docs/art/README.md) |

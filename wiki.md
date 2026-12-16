@@ -3,7 +3,18 @@ layout: wiki
 title: Project Wiki
 section: wiki
 permalink: /wiki/
-description: Share work in progress, find a project that needs your expertise, or invite colleagues to join your research.
-keywords: [collaboration, projects, collaborators, join, wiki, teams]
-classes: [Open to collaborators, Active, Paused, Completed]
+project_title: F-regularity and finite generation of divisorial algebras
+description: AI writeups, Lean verifications, videos, and human writeups for the divisorial algebras project.
+keywords: [project wiki, divisorial algebras, F-regularity, finite generation, Lean]
 ---
+## Contributors
+
+TBD
+
+## AI writeups and Lean verifications
+
+{% include wiki-downloads.html %}
+
+## Videos
+
+## Human writeups

@@ -9,7 +9,7 @@
     {% for item in site.data.navigation %}<option value="{{ item.key }}">{{ item.label | escape }}</option>{% endfor %}
   </select></label>{% endif %}
   {% unless page.section == 'research' or page.section == 'people' %}
-  <label><span class="sr">Editorial classification</span><select name="status"><option value="">{% if page.section == 'wiki' %}All project statuses{% else %}All classifications{% endif %}</option>
+  <label><span class="sr">Editorial classification</span><select name="status"><option value="">All classifications</option>
     {% for entry in site.data.statuses %}{% if page.section == 'search' or page.classes contains entry.label %}<option>{{ entry.label }}</option>{% endif %}{% endfor %}
   </select></label>
   {% endunless %}

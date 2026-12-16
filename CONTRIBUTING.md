@@ -4,7 +4,7 @@ The coordinating editors review submissions before publication. Authors retain r
 
 ## Send an idea or correction
 
-Use **Contribute** on the website to prepare a message. Copy or save the text and send it to the editorial address once it is listed. You can also paste the draft into a pull request. The form runs locally and makes no submission on its own.
+Use **Contact the editors** in the website footer to send an email. You can also propose changes in a pull request.
 
 Please include a short title, a relevant program, a description, and a verifiable source. For corrections, identify the record, PDF version, page, and proposed replacement. A submission may concern any of the following.
 
@@ -27,4 +27,4 @@ For a draft that has no ID yet, use the email route or ask an editor to reserve 
 
 ## Projects
 
-Use the [Project Wiki guide](docs/WIKI.md) to propose a listing, join a team, or update a page.
+Use the [Project Wiki guide](docs/WIKI.md) to update the divisorial algebras project or upload materials.

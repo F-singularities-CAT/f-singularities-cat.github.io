@@ -47,7 +47,7 @@ Create a folder per release, for example `documents/FSCA-OP-001/v1.0/` for an il
 
 Each version has a quoted dotted `version`, quoted ISO `released` date, `pdf` path, optional `source` path ending in .tex or .zip, and a brief `changes` description. To release a revision, add its files under a new directory and prepend the new version to the list. Keep older entries unchanged. A record with a PDF links to the newest release and every archived version.
 
-The template releases use `templates/latex/v1.0/`. For a new release, create a sibling folder, rebuild the three PDFs and source ZIP, and update the template links in `contribute.html` and `problems.md`. Keep older template filenames intact. [The template guide](../templates/latex/README.md) covers pdfLaTeX and Overleaf. GitHub Actions does not compile submitted TeX.
+The template releases use `templates/latex/v1.0/`. For a new release, create a sibling folder and rebuild the three PDFs and source ZIP. Keep older template filenames intact. [The template guide](../templates/latex/README.md) covers pdfLaTeX and Overleaf. GitHub Actions does not compile submitted TeX.
 
 ### Submissions by category
 
@@ -71,7 +71,7 @@ The separate [mathlib list](../_data/mathlib.yml) supplies external examples. Ea
 
 ## Programs and search
 
-The homepage and Research Programs directory always display the two programs in order. Site search, the Lean Proofs & Code filters, and the submission form use the same files in `_programs/`. Keep the filenames stable and set each program’s `topics` to its own slug. Each program links to the other automatically.
+The Research Programs directory displays the two programs in order. Site search and the Lean Proofs & Code filters use the same files in `_programs/`. Keep the filenames stable and set each program’s `topics` to its own slug. Each program links to the other automatically.
 
 | Order | Program | Topic slug |
 | --- | --- | --- |
@@ -109,4 +109,4 @@ See [Deployment](DEPLOYMENT.md) for domain changes, security settings, and recov
 
 ## Project Wiki
 
-See [the project guide](WIKI.md) for status, consent, contact, and membership procedures. Reserve PJ identifiers for wiki pages.
+See the [Project Wiki guide](WIKI.md) for uploading files, editing descriptions, and updating the project page.

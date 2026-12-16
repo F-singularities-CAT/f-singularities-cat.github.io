@@ -145,7 +145,7 @@
         list.forEach(el => { el.hidden = !visible.has(el.dataset.key); });
         all('[data-group]').forEach(el => { el.hidden = !one('[data-key]:not([hidden])',el); });
         all('[data-intro]').forEach(el => { el.hidden = !!state.size; });
-        const split = one('.article.split:not(.wiki-form)');
+        const split = one('.article.split');
         if (split) split.hidden = !hits.length;
       }
       const n = hits.length;
@@ -203,43 +203,6 @@
       link.download = button.dataset.name;
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1500);
-    });
-  }
-  const draft = one('#draft');
-  if (draft) {
-    const prompt = one('#prompt');
-    const output = one('#draft-output');
-    const email = one('#mailto');
-    const fields = draft.elements;
-    const prompts = {
-      literature: 'Include title, authors, publication status, a DOI or public link, and a sentence about relevance.',
-      code: 'Include authors, a repository and commit link, toolchain, dependencies, and instructions. For Lean, name the declarations, the corresponding results, and any remaining gaps.',
-      problems: 'Credit the originator and include the precise question, known cases, and references in a PDF.',
-      correction: 'Give the identifier, version, page or passage, proposed correction, and a supporting reference.',
-      people: 'Describe your request and specify which details you consent to share publicly.'
-    };
-    if (Object.hasOwn(prompts, params.get('type'))) fields.type.value = params.get('type');
-    if (params.get('topic')) fields.topic.value = params.get('topic');
-    if (!fields.topic.value) fields.topic.selectedIndex = 0;
-    if (params.get('record')) {fields.type.value = 'correction'; fields.subject.value = params.get('record').slice(0,180);}
-    draft.hidden = false;
-    const refresh = () => {
-      prompt.textContent = prompts[fields.type.value];
-      output.hidden = true;
-      for (const f of [fields.subject, fields.message]) {
-        f.setCustomValidity(f.value && !f.value.trim() ? 'Enter text for this field.' : '');
-      }
-    };
-    refresh();
-    draft.addEventListener('input', refresh);
-    draft.addEventListener('submit', e => {
-      e.preventDefault();
-      const subject = '[FSCA] ' + fields.type.selectedOptions[0].text + ' — ' + fields.subject.value.trim();
-      const body = fields.topic.selectedOptions[0].text + '\n\n' + fields.message.value.trim();
-      one('#message').textContent = subject + '\n' + body;
-      if (email) email.href = email.href.split('?')[0] + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      output.hidden = false;
-      one('#message').focus();
     });
   }
 })();

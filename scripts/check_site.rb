@@ -9,8 +9,8 @@ require "pathname"
 require "set"
 require "uri"
 
-PAGES = %w[/ /wiki/ /literature/ /problems/ /people/
-           /contribute/ /search/ /404.html].freeze
+PAGES = %w[/ /wiki/ /people/ /search/ /404.html].freeze
+REMOVED_PAGES = %w[/contribute/ /literature/ /problems/].freeze
 ROOT = Pathname.new(ARGV.fetch(0, "_site")).expand_path
 BASE = ARGV.fetch(1, "").sub(%r{/+\z}, "")
 ORIGIN = ENV["SITE_ORIGIN"].to_s.sub(%r{/+\z}, "").then { |s| s.empty? ? "https://local.invalid" : s }
@@ -56,6 +56,9 @@ end
 
 PAGES.each do |url|
   errors << "Missing page #{url}" unless anchors.key?(output_file(BASE + url))
+end
+REMOVED_PAGES.each do |url|
+  errors << "Removed page is still published at #{url}" if anchors.key?(output_file(BASE + url))
 end
 
 # Resolve references relative to the emitting page, including queries and

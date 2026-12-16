@@ -24,11 +24,3 @@
   note: The formalization is incomplete. Consult the record for the remaining steps and assumptions.
 - label: Research code
   note: Software, scripts, or notebooks support a mathematical computation or experiment.
-- label: Open to collaborators
-  note: The coordinator welcomes requests to join.
-- label: Active
-  note: Work is underway with the current team.
-- label: Paused
-  note: The team has put work on hold.
-- label: Completed
-  note: Work has concluded. This page remains available for reference.

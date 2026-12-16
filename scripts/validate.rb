@@ -11,7 +11,7 @@ Dir.chdir(File.expand_path("..", __dir__))
 
 SLUG = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
 SECTIONS = { "OP" => "problems", "LT" => "literature", "PE" => "people",
-             "LC" => "code", "PJ" => "wiki" }.freeze
+             "LC" => "code" }.freeze
 
 def check(condition, message)
   raise ArgumentError, message unless condition
@@ -207,6 +207,8 @@ end
     check(statuses.include?(row["status"]), "Choose a status from _data/statuses.yml")
     allowed = case section
               when "people" then ["Directory entry"]
+              when "problems" then ["Open problem", "Conjecture", "Partial progress", "Resolved", "Conditional result"]
+              when "literature" then ["Published result", "Preprint result", "Announced result", "Conditional result", "Expository material"]
               else read_yaml("#{section}.md", front_matter: true).fetch("classes")
               end
     check(allowed.include?(row["status"]), "Choose a status listed for #{section}")
@@ -216,22 +218,6 @@ end
     end
     check_references(row)
     check_code(row) if code == "LC"
-    if code == "PJ"
-      require_text(row, "needs")
-      check_date(row["updated"], "updated")
-      check(!row["topics"].empty? && !Array(row["authors"]).empty?, "Choose a topic and coordinator")
-      members = row.fetch("members", [])
-      check(members.is_a?(Array) && members.all? { |m| text?(m) }, "Use a list of participant names")
-      if row.key?("contact")
-        require_text(row, "contact")
-        check(URI::MailTo::EMAIL_REGEXP.match?(row["contact"]) && !row["contact"].match?(/[?&#%]/), "Use a public email address")
-      end
-      if row.key?("join_url")
-        require_text(row, "join_url")
-        check_https(row["join_url"], "join_url")
-      end
-      check(row["status"] != "Open to collaborators" || row["contact"] || row["join_url"], "An open project requires contact or join_url")
-    end
     check_versions(row)
   end
 rescue Psych::Exception, ArgumentError, URI::Error, SystemCallError => e

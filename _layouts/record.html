@@ -7,7 +7,7 @@ layout: default
 {% include heading.html parent=parent %}
 <div class="wrap section split article">
   <article class="prose">
-    {% if page.section == 'wiki' %}{% include project.html %}{% elsif page.authors.size > 0 %}<p class="authors">{{ page.authors | join: ', ' | escape }}</p>{% endif %}
+    {% if page.authors.size > 0 %}<p class="authors">{{ page.authors | join: ', ' | escape }}</p>{% endif %}
     {% if page.citation %}<p>{{ page.citation | escape }}</p>{% endif %}
     {% if current %}<div class="actions"><a class="button" href="{{ current.pdf | relative_url }}">{% include icon.html name="papers" %}View PDF · v{{ current.version | escape }}</a>
       {% if current.source %}<a class="button outline" href="{{ current.source | relative_url }}">LaTeX source</a>{% endif %}</div>{% endif %}
@@ -35,6 +35,6 @@ layout: default
     <dl><dt>Permanent identifier</dt><dd><a href="{{ page.url | relative_url }}">{{ page.slug }}</a></dd>
     <dt>Classification</dt><dd>{{ page.status | escape }}<p>{{ classification.note }}</p></dd>
     {% if page.topics.size > 0 %}<dt>Topics</dt><dd>{% for key in page.topics %}{% assign prog = site.programs | where: 'slug', key | first %}<a class="side-link" href="{{ prog.url | relative_url }}">{{ prog.title | escape }}</a>{% endfor %}</dd>{% endif %}</dl>
-    <a href="{{ '/contribute/' | relative_url }}?record={{ page.slug }}#submissions">Suggest a correction</a>
+    {% if site.editorial_email != '' %}<a href="mailto:{{ site.editorial_email | escape }}?subject=Correction%20to%20{{ page.slug | uri_escape }}">Suggest a correction</a>{% endif %}
   </aside>
 </div>

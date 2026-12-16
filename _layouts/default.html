@@ -35,8 +35,8 @@
       <p>{{ site.title }}</p></div>
       <nav aria-label="Footer">{% for link in site.data.navigation %}<a href="{{ link.path | relative_url }}">{{ link.label | escape }}</a>{% endfor %}</nav>
     </div>
-    <div class="wrap foot-bottom"><a href="{{ '/contribute/#policy' | relative_url }}">Editorial policies</a>
-      <a href="{{ '/contribute/#submissions' | relative_url }}">Contact the editors</a>
+    <div class="wrap foot-bottom">
+      {% if site.editorial_email != '' %}<a href="mailto:{{ site.editorial_email | escape }}">Contact the editors</a>{% endif %}
       {% if site.repository_url != '' %}<a href="{{ site.repository_url | escape }}">GitHub</a>{% endif %}
       <a href="{{ '/search/' | relative_url }}">Search</a>
     </div>

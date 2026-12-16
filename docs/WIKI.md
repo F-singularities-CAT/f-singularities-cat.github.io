@@ -1,27 +1,15 @@
 # Project Wiki
 
-The directory at /wiki/ publishes reviewed Markdown pages from _records. Git stores their history. No separate GitHub Wiki, database, or public comment system is needed.
+The [wiki source](../wiki.md) contains the Contributors, Videos, and Human writeups sections for **F-regularity and finite generation of divisorial algebras**. Edit that Markdown file to update those sections.
 
-## Set up
+## Publish an AI writeup or Lean verification
 
-Set editorial_email and repository_url in _config.yml before launching. Use a public inbox and the full HTTPS GitHub repository URL without a trailing slash. GitHub links assume the main branch. Require maintainer review for changes to main. Leave contacts blank for an offline preview. The preview can still generate a Markdown file.
+1. Open the [project’s upload folder](../documents/f-regularity-and-divisorial-algebras/ai/) on GitHub. Choose **Add file → Upload files**, or copy the files directly into that folder in your local checkout. Add PDFs and archives such as ZIP or TAR.GZ directly to the folder.
+2. To add a description next to a file, edit [the descriptions file](../_data/divisorial_algebra_files.yml). Use the exact filename as the key. For the first entry, replace the empty mapping (`{}`) with a line like this:
 
-## List a project
+   ```yaml
+   "lean-verification.zip": "Lean source and verification output for the project."
+   ```
 
-1. On Project Wiki, select **List a project**. Include a coordinator, a summary, and a concrete way to help. List only participants who consent to appearing publicly.
-2. Select **Preview listing** and verify the contact route. The test button opens an email draft or visits the external form. No message is automatically sent.
-3. Download the Markdown and attach it to an email to the editors. Alternatively, copy the Markdown, select **Create file on GitHub**, paste the text and propose a pull request. A GitHub account is needed for that route. Public pull requests are visible before review. Send private requests by email.
-4. Editors can also copy [the project template](../templates/records/project.md). Replace all example values. Use one or both program slugs in topics. Use the authors list for coordinators and members for other participants.
-
-## Review and publication
-
-The proposed filename is provisional. Check active pull requests and existing pages, reserve the next unused FSCA-PJ number, and keep the published filename stable. For example, _records/FSCA-PJ-001.md builds at /id/FSCA-PJ-001/. Verify consent and the contact destination with the coordinator. Reject scripts, Liquid, embedded forms, and confidential details. Keep mathematical documents in the versioned PDF system described in [MAINTAINERS.md](MAINTAINERS.md).
-
-Run the standard validation and build checks before merging. Verify the entry on the wiki, in search, and under the selected programs. Newest updates appear first. A project status describes collaboration availability only.
-
-## Join and update
-
-- **Open to collaborators** requires a public contact email or a public HTTPS join_url. The link takes precedence. A prospective participant uses **Join project** and the coordinator replies directly. There is no automatic enrollment.
-- **Active** means work continues with the existing team. **Paused** and **Completed** keep the page accessible. These three states hide the join action.
-- Once the coordinator confirms participation and obtains permission, edit members and updated via **Edit this page** or send the identifier and change to the editors. Use a quoted ISO calendar date. Editors review and merge. Never add private email correspondence to the repository.
-- Record progress in dated Markdown sections. Use **Page history** to review earlier revisions. Removing a public name or address from a page does not erase Git history.
+   Add or edit one line per file. A file with no description still appears as a link.
+3. Commit the changes together and open a pull request. Once the changes merge to `main` and GitHub Pages deploys the build, the file links and descriptions appear under **AI writeups and Lean verifications**.

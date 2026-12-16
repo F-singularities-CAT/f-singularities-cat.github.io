@@ -2,7 +2,7 @@
 layout: default
 title: Home
 section: home
-description: Explore the research programs, reading materials, and open problems of F-singularities and Commutative Algebra.
+description: Explore the project wiki and meet the people behind the F-singularities Commutative Algebra Team.
 ---
 <section class="hero">
   <div class="wrap hero-inner">
@@ -26,21 +26,18 @@ description: Explore the research programs, reading materials, and open problems
 </section>
 {% endcomment %}
 <section class="collections">
+  {% assign wiki = site.pages | where: 'url', '/wiki/' | first %}
   <div class="wrap split">
     <div>
       <div class="kicker">The initiative</div>
-      <h2>Collaborate on a research project</h2>
-      <p>Use the Project Wiki to describe work in progress, find collaborators, or join a team studying a related question.</p>
-      <p>We invite research references, graduate-level introductions, worked examples, formal proofs, research code, and open questions.</p>
+      <h2>{{ wiki.project_title | escape }}</h2>
+      <p>Find AI writeups, Lean verifications, and other materials in the Project Wiki.</p>
       <a class="button" href="{{ '/wiki/' | relative_url }}">Explore the Project Wiki</a>
     </div>
     <div class="jump-list">
-      {% for entry in site.data.navigation offset:1 limit:4 %}
+      {% for entry in site.data.navigation offset:1 %}
       {% case entry.key %}
-      {% when 'wiki' %}{% assign symbol = 'grid' %}{% assign line = 'Projects in progress and invitations to collaborate' %}
-      {% when 'literature' %}{% assign symbol = 'papers' %}{% assign line = 'Research articles and preprints' %}
-      {% when 'code' %}{% assign symbol = 'code' %}{% assign line = 'Formal proofs, mathlib examples, and research software' %}
-      {% when 'problems' %}{% assign symbol = 'problem' %}{% assign line = 'Questions, conjectures, and progress' %}
+      {% when 'wiki' %}{% assign symbol = 'grid' %}{% assign line = 'Research writeups and Lean verifications' %}
       {% when 'people' %}{% assign symbol = 'people' %}{% assign line = 'Editors, maintainers, and contributors' %}
       {% endcase %}
       <a href="{{ entry.path | relative_url }}">{% include icon.html name=symbol %}<div><h3>{{ entry.label | escape }}</h3><p>{{ line }}</p></div></a>
