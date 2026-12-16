@@ -21,7 +21,7 @@ layout: default
     <h2>Lean proofs from mathlib</h2>
     {% for proof in proofs %}<a class="side-link" href="{{ '/code/' | relative_url }}#{{ proof.key }}">{{ proof.title | escape }}</a>{% endfor %}
     {% endif %}
-    {% if page.slug == 'f-singularities' %}<a class="side-link" href="{{ '/wiki/' | relative_url }}">View the Project Wiki</a>{% endif %}
+    {% if page.slug == 'f-singularities' %}<a class="side-link" href="{{ '/projects/' | relative_url }}">View Projects</a>{% endif %}
     <h2>Related program</h2>
     {% assign ordered = site.programs | sort: 'order' %}
     {% for other in ordered %}{% unless other.slug == page.slug %}

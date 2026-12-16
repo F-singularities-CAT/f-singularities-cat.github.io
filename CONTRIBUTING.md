@@ -27,4 +27,4 @@ For a draft that has no ID yet, use the email route or ask an editor to reserve 
 
 ## Projects
 
-Use the [Project Wiki guide](docs/WIKI.md) to update the divisorial algebras project or upload materials.
+Use the [Projects guide](docs/PROJECTS.md) to update the divisorial algebras project or upload materials.

@@ -6,7 +6,7 @@ F-singularities CAT is a collaborative research website built with Jekyll 4, Mar
 
 If you downloaded the release ZIP, extract the entire folder and double-click **`_preview/index.html`**. This is a portable snapshot of the built site. Its relative links and embedded search index work without a web server. Keep the folder intact. The top-level `index.html` is a Jekyll source template.
 
-Open **_preview/wiki/index.html** to view **F-regularity and finite generation of divisorial algebras**. See the [Project Wiki guide](docs/WIKI.md) for uploading files and editing descriptions.
+Open **_preview/projects/index.html** to view **F-regularity and finite generation of divisorial algebras**. See the [Projects guide](docs/PROJECTS.md) for uploading files and editing descriptions.
 
 Open **`_preview/code/index.html`** for **Lean Proofs & Code**. Try searching for `iterateFrobenius_eq_pow` or filtering by **F-singularities and tight closure**. The three mathlib examples are external references. Their source and documentation links require an internet connection. Community projects can be added with the [code template](templates/records/code.md).
 
@@ -39,7 +39,7 @@ Visit [the local site](http://127.0.0.1:4000/). The last two commands are indepe
 | --- | --- |
 | Add a reference, proof, code project, problem, or profile | [Maintainer guide](docs/MAINTAINERS.md) and [record templates](templates/records/) |
 | Submit a correction or a paper | [Contribution guide](CONTRIBUTING.md) |
-| Upload wiki files or edit their descriptions | [Project Wiki guide](docs/WIKI.md) |
+| Upload project files or edit their descriptions | [Projects guide](docs/PROJECTS.md) |
 | Typeset a document | [LaTeX instructions](templates/latex/README.md) and [version 1.0](templates/latex/v1.0/) |
 | Edit the two research programs | [Program descriptions](_programs/) |
 | Update the Frobenius and BCM illustrations | [Diagram sources and instructions](docs/art/README.md) |

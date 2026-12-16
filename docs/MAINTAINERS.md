@@ -107,6 +107,6 @@ Check the following manually before a release.
 
 See [Deployment](DEPLOYMENT.md) for domain changes, security settings, and recovery.
 
-## Project Wiki
+## Projects
 
-See the [Project Wiki guide](WIKI.md) for uploading files, editing descriptions, and updating the project page.
+See the [Projects guide](PROJECTS.md) for uploading files, editing descriptions, and updating the project page.
