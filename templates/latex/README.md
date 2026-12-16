@@ -1,4 +1,4 @@
-# FSCA document templates
+# F-singularities CAT document templates
 
 In the repository, the current files are in `v1.0/`. In the downloadable source ZIP, they are together in the main folder.
 

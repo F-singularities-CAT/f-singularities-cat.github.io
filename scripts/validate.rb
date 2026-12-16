@@ -200,8 +200,8 @@ end
     art = row["art"]
     check(text?(art) && SLUG.match?(art) && File.file?("assets/art/#{art}.svg"), "art must name an existing SVG")
   else
-    code = path[%r{\A_records/FSCA-([A-Z]{2})-\d{3,}\.md\z}, 1]
-    check(code && series.key?(code) && SECTIONS.key?(code), "Use FSCA-XX-001.md with a series in _data/series.yml")
+    code = path[%r{\A_records/(?:F-singularities-CAT|FSCA)-([A-Z]{2})-\d{3,}\.md\z}, 1]
+    check(code && series.key?(code) && SECTIONS.key?(code), "Use F-singularities-CAT-XX-001.md with a series in _data/series.yml")
     section = SECTIONS.fetch(code)
     check(row["section"] == section, "#{code} records belong in section #{section}")
     check(statuses.include?(row["status"]), "Choose a status from _data/statuses.yml")

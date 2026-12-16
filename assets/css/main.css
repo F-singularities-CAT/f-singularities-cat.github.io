@@ -1,4 +1,4 @@
-/* FSCA. Fonts are bundled under the SIL Open Font License. */
+/* F-singularities CAT. Fonts are bundled under the SIL Open Font License. */
 @font-face{font-family:STIX;src:url(../fonts/stix-two-text-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:STIX;font-style:italic;src:url(../fonts/stix-two-text-latin-400-italic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:DM;src:url(../fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -271,7 +271,7 @@ footer a:hover{color:var(--light-gold)}
   .program-link,.directory .program-link{padding:1.05rem;gap:.8rem}
   .program-link img{width:20%}
   .program-link p{font-size:.96rem}
-  .brand{font-size:1.63rem}
+  .brand{font-size:clamp(1.2rem,5.5vw,1.5rem)}
   .brand img{width:35px}
   .mast-inner{min-height:4.3rem}
   .magnifier,.menu{width:2.45rem}

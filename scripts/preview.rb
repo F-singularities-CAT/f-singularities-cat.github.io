@@ -11,7 +11,7 @@ require "uri"
 SOURCE = Pathname.new(ARGV.fetch(0, "_site")).expand_path
 OUTPUT = SOURCE.dirname + "_preview"
 NOTICE = <<~TEXT
-  Generated FSCA offline preview
+  Generated F-singularities CAT offline preview
   Open index.html in your browser. Leave the other files beside it.
   Edit the source repository and rebuild to change this preview.
   Running scripts/preview.rb replaces this entire directory.
@@ -44,7 +44,7 @@ def inline_index(directory)
   rows = INDEX.map { |row| row.merge("url" => offline_url(row.fetch("url"), directory)) }
   # A literal closing script tag inside a title must remain inert.
   data = JSON.generate(rows).gsub(/[<>&\u2028\u2029]/) { |c| format("\\u%04x", c.ord) }
-  "<script>window.FSCA_PREVIEW = #{data};</script>\n  "
+  "<script>window.FCAT_PREVIEW = #{data};</script>\n  "
 end
 
 # Match the site's generated start tags, leaving comments and prose alone.
@@ -74,7 +74,7 @@ end
 
 # Stage a complete copy before replacing a previous preview. Never replace an
 # unmarked directory, a symlink or the original Jekyll output.
-Dir.mktmpdir("fsca-", OUTPUT.dirname.to_s) do |tmp|
+Dir.mktmpdir("fcat-", OUTPUT.dirname.to_s) do |tmp|
   stage = Pathname.new(tmp) + "_preview"
   entries.select(&:file?).each do |file|
     relative = file.relative_path_from(SOURCE)

@@ -1,7 +1,7 @@
 <div class="heading">
   <div class="wrap">
     {% if include.parent %}<div class="crumb"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ include.parent.path | relative_url }}">{{ include.parent.label | escape }}</a></div>
-    {% else %}<div class="kicker">FSCA</div>{% endif %}
+    {% else %}<div class="kicker">{{ site.short_title | escape }}</div>{% endif %}
     <h1>{{ page.title | escape }}</h1>
     <p>{{ page.description | escape }}</p>
   </div>

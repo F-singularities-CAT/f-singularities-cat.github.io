@@ -44,7 +44,7 @@
   let index;
   function load() {
     if (!index) {
-      const request = window.FSCA_PREVIEW ? Promise.resolve(window.FSCA_PREVIEW) :
+      const request = window.FCAT_PREVIEW ? Promise.resolve(window.FCAT_PREVIEW) :
         fetch(document.body.dataset.index).then(r => {
           if (!r.ok) throw Error('Missing search index');
           return r.json();
@@ -145,8 +145,8 @@
         list.forEach(el => { el.hidden = !visible.has(el.dataset.key); });
         all('[data-group]').forEach(el => { el.hidden = !one('[data-key]:not([hidden])',el); });
         all('[data-intro]').forEach(el => { el.hidden = !!state.size; });
-        const split = one('.article.split');
-        if (split) split.hidden = !hits.length;
+        const article = one('.article');
+        if (article) article.hidden = !hits.length;
       }
       const n = hits.length;
       count.textContent = n + (n === 1 ? ' result' : ' results');

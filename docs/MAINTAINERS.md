@@ -1,4 +1,4 @@
-# Maintaining FSCA
+# Maintaining F-singularities CAT
 
 ## First release
 
@@ -9,7 +9,7 @@ Decide who can approve and publish changes. Rename the [CODEOWNERS example](../.
 ## Add an entry
 
 1. Read the submission, follow the primary source, check authorship, and confirm permission to display the material. Keep private correspondence outside the repository.
-2. Reserve the next unused number in the appropriate series. Check open pull requests before assigning it. Copy the appropriate file in `templates/records/` to `_records/FSCA-XX-NNN.md`, using the real code and at least three digits. Preserve capitalization. No additional registry needs updating.
+2. Reserve the next unused number in the appropriate series. Check open pull requests before assigning it. Copy the appropriate file in `templates/records/` to `_records/F-singularities-CAT-XX-NNN.md`, using the real code and at least three digits. Preserve capitalization. No additional registry needs updating.
 3. Replace every bracketed prompt. Quote YAML strings containing punctuation, dates, bibliographic data, and version numbers. Remove optional keys that have no value. Write short descriptive text in Markdown. Put formulas, proofs, and extended discussion in the PDF.
 4. Add topic slugs and a status, then preview the generated page. Check its section, related research programs, search results, and direct links.
 5. Submit a pull request. A coordinating editor checks the rendered change, evidence, attribution, permissions, and any PDFs before approval. Confirm the deployed page after merge.
@@ -23,7 +23,7 @@ Decide who can approve and publish changes. Rename the [CODEOWNERS example](../.
 | OP | problems | problem.md | Problems and conjectures |
 | PE | people | person.md | Consenting participants |
 
-The filename determines the permanent path. For example, a future `_records/FSCA-OP-001.md` would have the path `/id/FSCA-OP-001/` relative to the site base. Its first PDF version could be cited with the fragment `#v1.0`. Change titles, descriptions, and classification in place. Never reissue an identifier, rename a published file, or move a citation to a different path. For withdrawals, preserve a short explanatory page and consult the editor about any material that must be removed.
+The filename determines the permanent path. For example, a future `_records/F-singularities-CAT-OP-001.md` would have the path `/id/F-singularities-CAT-OP-001/` relative to the site base. Its first PDF version could be cited with the fragment `#v1.0`. Change titles, descriptions, and classification in place. Never reissue an identifier, rename a published file, or move a citation to a different path. For withdrawals, preserve a short explanatory page and consult the editor about any material that must be removed.
 
 ### Metadata
 
@@ -43,7 +43,7 @@ Copy the supplied templates for concrete YAML structure. The validator checks fi
 
 ## Maintain a document history
 
-Create a folder per release, for example `documents/FSCA-OP-001/v1.0/` for an illustrative first problem. Use letters, digits, hyphens, dots, and underscores in filenames. Store the typeset PDF and any approved source bundle there. Paths in the data start with a single slash and exclude the GitHub project prefix.
+Create a folder per release, for example `documents/F-singularities-CAT-OP-001/v1.0/` for an illustrative first problem. Use letters, digits, hyphens, dots, and underscores in filenames. Store the typeset PDF and any approved source bundle there. Paths in the data start with a single slash and exclude the GitHub project prefix.
 
 Each version has a quoted dotted `version`, quoted ISO `released` date, `pdf` path, optional `source` path ending in .tex or .zip, and a brief `changes` description. To release a revision, add its files under a new directory and prepend the new version to the list. Keep older entries unchanged. A record with a PDF links to the newest release and every archived version.
 
@@ -57,7 +57,7 @@ The template releases use `templates/latex/v1.0/`. For a new release, create a s
 
 ## Lean proofs and research software
 
-Copy [the code record](../templates/records/code.md) into `_records/FSCA-LC-NNN.md` with the next available number. Keep `section: code`. Credit the mathematical authors and the code contributors separately. Check the license before distributing files. Link to the result or problem that motivated the work and describe precisely what the code covers.
+Copy [the code record](../templates/records/code.md) into `_records/F-singularities-CAT-LC-NNN.md` with the next available number. Keep `section: code`. Credit the mathematical authors and the code contributors separately. Check the license before distributing files. Link to the result or problem that motivated the work and describe precisely what the code covers.
 
 - Choose **Lean proof** for a completed formalization. Include qualified names in `declarations`. Compare the formal statement and hypotheses with the cited result, and check for unfinished steps and additional axioms.
 - Choose **Lean work in progress** for an incomplete formalization. Identify the missing steps and any uses of `sorry`.
@@ -67,7 +67,7 @@ Use a public HTTPS repository for `project_url`. List at least one entry in `rel
 
 The build validates metadata and displays instructions as text. It never runs submitted code or certifies a proof. Review instructions before trying them in an isolated environment. Confirm that the record appears on the relevant program pages and that you can find it by declaration or revision in search.
 
-The separate [mathlib list](../_data/mathlib.yml) supplies external examples. Each entry needs a unique, stable `mathlib-` key, title, exact declaration, topic slugs, a source link pinned to the commit and line, and a documentation link to the named declaration. Open both links when reviewing an edit. These entries link directly to mathlib and do not receive FSCA identifiers.
+The separate [mathlib list](../_data/mathlib.yml) supplies external examples. Each entry needs a unique, stable `mathlib-` key, title, exact declaration, topic slugs, a source link pinned to the commit and line, and a documentation link to the named declaration. Open both links when reviewing an edit. These entries link directly to mathlib and do not receive F-singularities CAT identifiers.
 
 ## Programs and search
 

@@ -1,4 +1,4 @@
-# Contributing to FSCA
+# Contributing to F-singularities CAT
 
 The coordinating editors review submissions before publication. Authors retain responsibility for their work. A listing records the status of the material and its source. Inclusion does not amount to peer review.
 

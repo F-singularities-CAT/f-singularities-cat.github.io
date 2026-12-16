@@ -1,4 +1,4 @@
-# Publishing FSCA on GitHub Pages
+# Publishing F-singularities CAT on GitHub Pages
 
 The site runs on GitHub.com with a custom Actions build. Only the generated `_site/` directory goes to Pages. The source repository and pull requests can still be public. Keep private correspondence, unpublished drafts and unlicensed files out of Git.
 
@@ -31,7 +31,7 @@ Visit [the subdirectory preview](http://127.0.0.1:4000/preview/). Check the menu
 
    ```sh
    git init -b main
-   git commit --allow-empty -m "Initialize the FSCA repository"
+   git commit --allow-empty -m "Initialize the F-singularities CAT repository"
    git remote add origin "PASTE_CLONE_URL_HERE"
    git push -u origin main
    git switch -c initial-site
@@ -46,7 +46,7 @@ Visit [the subdirectory preview](http://127.0.0.1:4000/preview/). Check the menu
    ```sh
    git add .
    git status --short
-   git commit -m "Prepare the FSCA site for editorial review"
+   git commit -m "Prepare the F-singularities CAT site for editorial review"
    git push -u origin initial-site
    ```
 
@@ -56,14 +56,14 @@ Visit [the subdirectory preview](http://127.0.0.1:4000/preview/). Check the menu
 
 The workflow in [pages.yml](../.github/workflows/pages.yml) checks pull requests at a synthetic `/preview` path without publishing a preview or requesting deployment credentials. A push to `main` or a manual run on `main` reads the actual Pages origin and base path. It builds with Jekyll, checks the rendered site, and submits the checked artifact to the protected `github-pages` environment. Only the deploy job gets Pages write and identity-token permissions.
 
-Follow **Actions → FSCA Pages** and approve the environment if prompted. Open the deployment URL in a private browser window. Check a direct link to a research program, a search result, a PDF, and both submission channels. For future changes, use a fresh branch and the same review process. Keep dependency and pinned action updates in reviewable pull requests.
+Follow **Actions → F-singularities CAT Pages** and approve the environment if prompted. Open the deployment URL in a private browser window. Check a direct link to a research program, a search result, a PDF, and both submission channels. For future changes, use a fresh branch and the same review process. Keep dependency and pinned action updates in reviewable pull requests.
 
 ## 4. Add a custom domain
 
 1. [Verify the domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) under the account or organization that owns the repository. Publish the requested TXT record at your DNS provider and retain it.
 2. In the repository's **Settings → Pages → Custom domain**, enter the hostname only and save. This Actions workflow uses the Pages setting directly. A repository `CNAME` file is unnecessary.
 3. At your DNS provider, point a subdomain's CNAME to the owning account's `github.io` hostname, with no protocol, path or repository name. For an apex domain, use ALIAS or ANAME if supported, or copy the current A records and optional AAAA records from [GitHub's DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Avoid wildcard records. Configure both hostnames if you want GitHub to redirect between the apex and `www`.
-4. After the DNS check and certificate issuance succeed, enable **Enforce HTTPS**. Run **Actions → FSCA Pages → Run workflow** on `main` to refresh URLs. Verify direct links, internal navigation and document downloads on the final domain.
+4. After the DNS check and certificate issuance succeed, enable **Enforce HTTPS**. Run **Actions → F-singularities CAT Pages → Run workflow** on `main` to refresh URLs. Verify direct links, internal navigation and document downloads on the final domain.
 
 ## Recovery
 

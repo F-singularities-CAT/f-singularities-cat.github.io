@@ -31,7 +31,7 @@ layout: default
       {% endif %}
       {% if projects.size == 0 %}<div data-intro class="empty">
         <h2>Community projects</h2>
-        <p>No FSCA submissions are listed yet. We welcome completed proofs, formalizations in progress, and code for reproducing computations.</p>
+        <p>No {{ site.short_title | escape }} submissions are listed yet. We welcome completed proofs, formalizations in progress, and code for reproducing computations.</p>
         {% if site.editorial_email != '' %}<a class="text-link" href="mailto:{{ site.editorial_email | escape }}">Submit a proof or code</a>{% endif %}
       </div>{% endif %}
     </div>

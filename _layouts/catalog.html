@@ -6,22 +6,18 @@ layout: default
 {% if page.section == "people" %}{% assign entries = entries | sort: 'title' %}{% endif %}
 <div class="wrap section" data-catalog>
   {% if entries.size > 0 %}{% include filters.html %}{% endif %}
-  <div class="split article">
-    <section>
-      <h2>{{ page.list_title }}</h2>
-      {% if entries.size == 0 %}
-      <div class="empty">
-        {% include icon.html name=page.icon %}
-        <h3>{{ page.pending }}</h3>
-        <p>{{ page.next }}</p>
-        {% if site.editorial_email != '' %}<a class="button outline" href="mailto:{{ site.editorial_email | escape }}">{{ page.action }}</a>{% endif %}
-      </div>
-      {% else %}
-        {% for item in entries %}<div data-key="{{ item.slug }}">{% include row.html item=item %}</div>{% endfor %}
-      {% endif %}
-    </section>
-    <aside>{{ content }}
-      {% if entries.size > 0 and site.editorial_email != '' %}<a class="side-link" href="mailto:{{ site.editorial_email | escape }}">{{ page.action }}</a>{% endif %}
-    </aside>
-  </div>
+  <section class="article">
+    <h2>{{ page.list_title }}</h2>
+    {% if entries.size == 0 %}
+    <div class="empty">
+      {% include icon.html name=page.icon %}
+      <h3>{{ page.pending }}</h3>
+      <p>{{ page.next }}</p>
+      {% if site.editorial_email != '' %}<a class="button outline" href="mailto:{{ site.editorial_email | escape }}">{{ page.action }}</a>{% endif %}
+    </div>
+    {% else %}
+      {% for item in entries %}<div data-key="{{ item.slug }}">{% include row.html item=item %}</div>{% endfor %}
+      {% if site.editorial_email != '' %}<a class="side-link" href="mailto:{{ site.editorial_email | escape }}">{{ page.action }}</a>{% endif %}
+    {% endif %}
+  </section>
 </div>

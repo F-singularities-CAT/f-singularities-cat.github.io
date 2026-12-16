@@ -12,7 +12,7 @@ permalink: /search-index.json
     {% continue %}
   {% endif %}
   {% assign section = site.data.navigation | where: 'key', d.section | first %}
-  {% assign series = d.slug | split: '-' | slice: 1 | first %}
+  {% assign series = d.slug | split: '-' | reverse | slice: 1 | first %}
   {% capture terms %}{{ d.keywords | join: ' ' }} {{ d.authors | join: ' ' }} {{ d.citation }} {{ d.doi }} {{ d.arxiv }} {{ d.content | strip_html }} {{ d.pdf_search }} {{ d.declarations | join: ' ' }} {% for rel in d.releases %}{{ rel.revision }} {{ rel.released }} {{ rel.toolchain }} {{ rel.dependencies }} {{ rel.changes }} {% endfor %} {% for v in d.versions %}{{ v.changes }} {{ v.version }} {{ v.released }} {% endfor %}{% endcapture %}
   ,{"title":{{ d.title | jsonify }},"url":{{ d.url | relative_url | jsonify }},"area":{{ d.section | jsonify }},"label":{{ section.label | default: site.data.series[series] | jsonify }},"key":{{ d.slug | jsonify }},"description":{{ d.description | jsonify }},"text":{{ terms | jsonify }},"status":{{ d.status | jsonify }},"topics":{{ d.topics | jsonify }}}
 {% endfor %}

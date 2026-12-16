@@ -1,6 +1,6 @@
-# F-singularities and Commutative Algebra
+# F-singularities CAT
 
-FSCA is a collaborative research website built with Jekyll 4, Markdown, and YAML. Mathematical exposition lives in PDFs. The static site uses locally hosted fonts, vector artwork, and plain JavaScript. Visitors need no account.
+F-singularities CAT is a collaborative research website built with Jekyll 4, Markdown, and YAML. Mathematical exposition lives in PDFs. The static site uses locally hosted fonts, vector artwork, and plain JavaScript. Visitors need no account.
 
 ## Review the initial website
 
