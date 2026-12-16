@@ -9,7 +9,7 @@ require "pathname"
 require "set"
 require "uri"
 
-PAGES = %w[/ /projects/ /people/ /search/ /404.html].freeze
+PAGES = %w[/ /projects/ /people/ /404.html].freeze
 REMOVED_PAGES = %w[/contribute/ /literature/ /problems/].freeze
 ROOT = Pathname.new(ARGV.fetch(0, "_site")).expand_path
 BASE = ARGV.fetch(1, "").sub(%r{/+\z}, "")

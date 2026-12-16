@@ -27,6 +27,5 @@ layout: default
     {% for other in ordered %}{% unless other.slug == page.slug %}
     <a class="side-link" href="{{ other.url | relative_url }}">{{ other.title | escape }}</a>
     {% endunless %}{% endfor %}
-    <a class="side-link" href="{{ '/search/' | relative_url }}?topic={{ page.slug | uri_escape }}">Search this topic</a>
   </aside>
 </div>

@@ -23,7 +23,6 @@
         {% endfor %}
       </nav>
       <div class="mast-tools">
-        <a class="magnifier" href="{{ '/search/' | relative_url }}" aria-label="Search the site" title="Search the site (/)">{% include icon.html name="search" %}</a>
         <button class="menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false" hidden><span>{% include icon.html name="menu" %}</span><span>{% include icon.html name="close" %}</span></button>
       </div>
     </div>
@@ -38,7 +37,6 @@
     <div class="wrap foot-bottom">
       {% if site.editorial_email != '' %}<a href="mailto:{{ site.editorial_email | escape }}">Contact the editors</a>{% endif %}
       {% if site.repository_url != '' %}<a href="{{ site.repository_url | escape }}">GitHub</a>{% endif %}
-      <a href="{{ '/search/' | relative_url }}">Search</a>
     </div>
   </footer>
 </body>

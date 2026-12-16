@@ -60,7 +60,7 @@ img{display:block;max-width:100%;height:auto}
 #nav a{font-weight:500;text-decoration:none;color:var(--ink);position:relative;font-size:clamp(.92rem,1.09vw,1rem);padding:.9rem 0;white-space:nowrap}
 #nav a:after{position:absolute;content:"";height:2px;inset:auto 0 .38rem;background:#af8849;opacity:0}
 #nav a[aria-current]:after,#nav a:hover:after{opacity:1}
-.mast-tools{border-left:1px solid #c8c8bf;padding-left:1rem;height:1.85rem}
+.mast-tools{display:none;height:1.85rem}
 .magnifier,.menu{width:2.7rem;height:2.7rem;display:grid;place-items:center}
 .menu,.menu[aria-expanded=false] span+span,.menu[aria-expanded=true] span:first-child{display:none}
 .hero,.heading,footer{background:var(--navy);color:var(--ivory)}
@@ -202,7 +202,7 @@ footer a:hover{color:var(--light-gold)}
 @media(max-width:1200px){
   :root{--gutter:5.3vw}
   .menu{display:grid}
-  .mast-tools{margin-left:auto;border-left:none;gap:.35rem}
+  .mast-tools{display:flex;margin-left:auto}
   .mast-inner{flex-wrap:wrap;gap:0;min-height:4.6rem}
   #nav{order:3;display:grid;width:100%;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem 2rem;flex-basis:100%;padding:1rem 0}
   .enhanced #nav{display:none}

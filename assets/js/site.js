@@ -26,11 +26,10 @@
       if (nav.classList.contains('open')) { toggle(false); menu.focus(); }
       if (suggestions) suggestions.hidden = true;
     }
-    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey &&
+    if (form && e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey &&
         !e.target.closest('input,select,textarea,[contenteditable]')) {
       e.preventDefault();
-      if (form) form.elements.q.focus();
-      else one('.magnifier').click();
+      form.elements.q.focus();
     }
   });
   const normalize = value => String(value || '').normalize('NFKD').replace(/\p{M}/gu, '')
