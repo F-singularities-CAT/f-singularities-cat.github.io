@@ -4,12 +4,14 @@ title: Home
 section: home
 description: Explore the project wiki and meet the people behind the F-singularities Commutative Algebra Team.
 ---
+{% assign wiki = site.pages | where: 'url', '/wiki/' | first %}
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <div class="kicker">A collaborative research initiative</div>
       <h1>F-singularities<br>Commutative<br>Algebra <em>Team</em></h1>
       <p>Bringing together researchers in commutative algebra in prime and mixed characteristic.</p>
+      <a class="button signup" href="{{ wiki.form_url | escape }}">Sign up for the project</a>
       {% include searchbox.html %}
     </div>
     <img class="variety" src="{{ '/assets/art/variety.svg' | relative_url }}" fetchpriority="high" width="660" height="530" alt="">
@@ -26,16 +28,12 @@ description: Explore the project wiki and meet the people behind the F-singulari
 </section>
 {% endcomment %}
 <section class="collections">
-  {% assign wiki = site.pages | where: 'url', '/wiki/' | first %}
   <div class="wrap split">
     <div>
       <div class="kicker">The initiative</div>
       <h2>{{ wiki.project_title | escape }}</h2>
       <p>Find AI writeups, Lean verifications, and other materials in the Project Wiki.</p>
-      <div class="actions">
-        <a class="button" href="{{ '/wiki/' | relative_url }}">Explore the Project Wiki</a>
-        <a class="button outline" href="{{ wiki.form_url | escape }}">Open the Google Form</a>
-      </div>
+      <a class="button" href="{{ '/wiki/' | relative_url }}">Explore the Project Wiki</a>
     </div>
     <div class="jump-list">
       {% for entry in site.data.navigation offset:1 %}

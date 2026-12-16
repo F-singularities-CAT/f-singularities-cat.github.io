@@ -44,6 +44,8 @@ img{display:block;max-width:100%;height:auto}
 .button:hover{background:#214866;color:#fff}
 .button.outline{background:transparent;color:var(--ink)}
 .button.outline:hover{background:var(--ink);color:var(--ivory)}
+.button.signup{margin-top:1.4rem;background:var(--light-gold);border-color:var(--light-gold);color:var(--navy)}
+.button.signup:hover{background:var(--ivory);border-color:var(--ivory)}
 .actions,.row-links{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
 .kicker,.meta,.crumb,dt{color:var(--gold);font:600 .8125rem/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .kicker{display:flex;align-items:center;gap:1rem;letter-spacing:.16em}
@@ -101,7 +103,7 @@ img{display:block;max-width:100%;height:auto}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:min(8vw,8rem)}
 .collections h2{margin:1.2rem 0}
 .collections p+p{margin-top:1rem}
-.collections .actions{margin-top:1.75rem}
+.collections .button{margin-top:1.75rem}
 .jump-list a{display:flex;align-items:center;gap:1.8rem;padding:1.4rem .4rem;border-top:1px solid #cbc6b5;text-decoration:none}
 .jump-list .icon{width:30px;height:30px;color:var(--gold);stroke-width:1.35}
 .jump-list p{margin-top:.2rem}

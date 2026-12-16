@@ -5,11 +5,9 @@ layout: default
   <div class="wrap">
     <div class="kicker">{{ page.title | escape }}</div>
     <h1>{{ page.project_title | escape }}</h1>
+    <a class="button signup" href="{{ page.form_url | escape }}">Sign up for the project</a>
   </div>
 </div>
 <article class="wrap section article prose">
-  <div class="actions">
-    <a class="button" href="{{ page.form_url | escape }}">Open the Google Form</a>
-  </div>
   {{ content }}
 </article>
