@@ -101,7 +101,7 @@ img{display:block;max-width:100%;height:auto}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:min(8vw,8rem)}
 .collections h2{margin:1.2rem 0}
 .collections p+p{margin-top:1rem}
-.collections .button{margin-top:1.75rem}
+.collections .actions{margin-top:1.75rem}
 .jump-list a{display:flex;align-items:center;gap:1.8rem;padding:1.4rem .4rem;border-top:1px solid #cbc6b5;text-decoration:none}
 .jump-list .icon{width:30px;height:30px;color:var(--gold);stroke-width:1.35}
 .jump-list p{margin-top:.2rem}

@@ -32,7 +32,10 @@ description: Explore the project wiki and meet the people behind the F-singulari
       <div class="kicker">The initiative</div>
       <h2>{{ wiki.project_title | escape }}</h2>
       <p>Find AI writeups, Lean verifications, and other materials in the Project Wiki.</p>
-      <a class="button" href="{{ '/wiki/' | relative_url }}">Explore the Project Wiki</a>
+      <div class="actions">
+        <a class="button" href="{{ '/wiki/' | relative_url }}">Explore the Project Wiki</a>
+        <a class="button outline" href="{{ wiki.form_url | escape }}">Open the Google Form</a>
+      </div>
     </div>
     <div class="jump-list">
       {% for entry in site.data.navigation offset:1 %}
