@@ -1,6 +1,8 @@
 # Optional descriptions grouped by upload folder, then keyed by exact filename.
 ai:
   "CoxSteib-FiniteGenerationSFR.pdf": "The original proof of finite generation of divisorial algebras for strongly F-regular rings.  Prompted by Nick Cox-Steib, found by Claude Fable 5.2 and ChatGPT Astra 6.2."
+  "FiniteGenerationDivisorialSFR-3page.pdf": "A 3 page proof of the finite generation statement for divisorial algebras over strongly F-regular rings."
+  "FunctionFieldFiniteGenSFR": "A proof of finite generation of split F-regular rings in function fields."
 lean: {}
 related-questions: 
   "WeakvsStrong.pdf": "A proof that weak F-regularity is not strong.  Another independently found example is on hexagon:  [An independent example](https://hexagonmath.org/2612.01913v2)"
