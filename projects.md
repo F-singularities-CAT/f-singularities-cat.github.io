@@ -11,7 +11,7 @@ keywords: [projects, divisorial algebras, F-regularity, finite generation, Lean]
 ---
 ## Project description
 
-This project studies finite generation of divisorial algebras over strongly F-regular rings, finite generation of split F-regular rings in function fields, and quick implications such as: F-regular implies strongly F-regular, finite generation of various section rings on GFR varieties (they are MDS), existence of flips in characteristic zero by a quick reduction mod p.
+This project studies finite generation of divisorial algebras over strongly F-regular rings, finite generation of split F-regular rings in function fields, and quick implications of these such as: F-regular implies strongly F-regular, finite generation of various section rings on GFR varieties (they are MDS), existence of flips in characteristic zero by a quick reduction mod p.
 
 ## Contributors
 
