@@ -2,12 +2,12 @@ title: "F-singularities Commutative Algebra Team"
 short_title: "F-singularities CAT"
 description: A collaborative research initiative in commutative algebra in prime and mixed characteristic.
 lang: en
-# Leave both empty for local testing. The Pages workflow supplies these at build time.
+# The Pages workflow supplies the deployed URL and base path at build time.
 url: "https://f-singularities-cat.github.io"
-baseurl: "/website"
+baseurl: ""
 # Public contact details. Never put credentials in this file.
 editorial_email: "tmpolstra@ua.edu"
-repository_url: "https://github.com/F-singularities-CAT/website"
+repository_url: "https://github.com/F-singularities-CAT/f-singularities-cat.github.io"
 timezone: UTC
 encoding: utf-8
 markdown: kramdown
