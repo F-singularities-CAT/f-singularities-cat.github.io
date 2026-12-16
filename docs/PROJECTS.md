@@ -1,6 +1,6 @@
 # Projects
 
-The [project page source](../projects.md) contains the Contributors, Videos, and Human writeups sections for **F-regularity and finite generation of divisorial algebras**. Edit that Markdown file to update those sections.
+Edit the [project page source](../projects.md) to update Videos and Human writeups for **F-regularity and finite generation of divisorial algebras**. Edit the [contributor list](../_data/contributors.yml) to update the names and links on Projects and People. Both pages sort the list by last name.
 
 ## Publish an AI writeup or Lean verification
 

@@ -1,0 +1,6 @@
+{% assign contributors = site.data.contributors | sort_natural: 'last_name' %}
+<ul class="contributors">
+  {% for contributor in contributors %}
+  <li><a href="{{ contributor.url | escape }}">{{ contributor.name | escape }}</a></li>
+  {% endfor %}
+</ul>

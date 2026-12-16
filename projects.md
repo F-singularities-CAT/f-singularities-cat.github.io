@@ -11,7 +11,7 @@ keywords: [projects, divisorial algebras, F-regularity, finite generation, Lean]
 ---
 ## Contributors
 
-TBD
+{% include contributors.html %}
 
 ## Lean verifications
 
