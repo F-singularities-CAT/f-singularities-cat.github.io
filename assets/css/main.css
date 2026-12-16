@@ -118,6 +118,8 @@ img{display:block;max-width:100%;height:auto}
 .article{grid-template-columns:minmax(0,1.85fr) minmax(16rem,1fr);overflow-wrap:anywhere}
 .article h2{font-size:clamp(1.95rem,2.6vw,2.4rem)}
 .prose p,.prose ul,.prose .actions,aside p,.prose form,.prose details:first-of-type{margin-top:1rem}
+.prose .project-downloads>li>a+p{margin-top:.2rem}
+.project-downloads>li+li{margin-top:1.15rem}
 .prose>h2:not(:first-child),.prose>h3:not(:first-child),aside>h2:not(:first-child),[data-group] h2{margin-top:2.6rem}
 .prose>p:first-child,.prose>.actions:first-child{margin-top:0}
 .article .text-link{margin-top:1.25rem;text-decoration:underline}
