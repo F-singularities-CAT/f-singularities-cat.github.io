@@ -1,0 +1,34 @@
+---
+layout: projects
+title: Projects
+section: projects
+permalink: /projects/
+project_title: F-regularity and finite generation of divisorial algebras
+form_url: https://forms.gle/e9gTc8LmcWWGs6R38
+materials_path: /documents/f-regularity-and-divisorial-algebras/
+description: Project materials for F-regularity and finite generation of divisorial algebras, including Lean verifications and AI writeups on related questions.
+keywords: [projects, divisorial algebras, F-regularity, finite generation, Lean]
+---
+## Contributors
+
+TBD
+
+## Lean verifications
+
+{% include project-downloads.html directory="lean" %}
+
+## Videos
+
+## Human writeups
+
+## AI writeups
+
+{% include project-downloads.html directory="ai" %}
+
+### AI writeups on related questions
+
+#### Starting points for future projects
+
+If you’d like to work on one of these questions, we encourage you to use the [sign-up form]({{ page.form_url | escape }}) above and tell us which question interests you. You’re also welcome to pursue a question or write it up independently. If you do, we’d appreciate {% if site.editorial_email != '' %}[a brief note by email](mailto:{{ site.editorial_email | escape }}){% else %}a brief note{% endif %} about what you’re working on, whenever you’re ready to share.
+
+{% include project-downloads.html directory="related-questions" %}

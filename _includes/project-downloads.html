@@ -1,0 +1,22 @@
+{% assign folder = page.materials_path | append: include.directory | append: '/' %}
+{% assign descriptions = site.data.divisorial_algebra_files[include.directory] %}
+{% assign extensions = '.pdf,.zip,.tar,.gz,.tgz,.bz2,.xz,.7z,.zst' | split: ',' %}
+{% assign files = site.static_files | where_exp: 'file', 'file.path contains folder' | sort_natural: 'name' %}
+{%- capture items -%}
+  {%- for file in files -%}
+    {%- assign extension = file.extname | downcase -%}
+    {%- assign filename = file.path | remove_first: folder -%}
+    {%- if extensions contains extension -%}
+      {%- unless filename contains '/' -%}
+        {%- assign encoded_name = filename | url_encode | replace: '+', '%20' -%}
+        {%- assign description = descriptions[filename] -%}
+        <li><a href="{{ folder | append: encoded_name | relative_url | escape }}">{{ filename | escape }}</a>{% if description and description != '' %}<p>{{ description | escape }}</p>{% endif %}</li>
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{% if items != '' %}
+<ul>{{ items }}</ul>
+{% else %}
+<p>No files have been posted yet.</p>
+{% endif %}
