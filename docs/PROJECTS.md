@@ -17,8 +17,8 @@ The [project page source](../projects.md) contains the Contributors, Videos, and
 
    ```yaml
    related-questions:
-     "related-question.pdf": "An AI writeup on a question that grew out of the project."
+     "related-question.pdf": "An AI writeup on a question that grew out of the project. See the [related paper](https://example.org/paper)."
    ```
 
-   Files with no description still appear as links.
+   Use `[link text](https://example.org)` for a clickable link in a description. Files with no description still appear as links.
 3. Commit the changes together and open a pull request. Once the changes merge to `main` and GitHub Pages deploys the build, the file links and descriptions appear in the corresponding section on Projects.
