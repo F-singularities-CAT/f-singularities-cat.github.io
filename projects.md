@@ -5,7 +5,7 @@ section: projects
 permalink: /projects/
 project_title: F-regularity and finite generation of divisorial algebras
 form_url: https://forms.gle/e9gTc8LmcWWGs6R38
-signup_invitation: We invite everyone who has worked substantively on the problems addressed by this project to join the collaboration.
+signup_invitation: We invite everyone who has worked substantively on the problems on or addressed by finite generation of divisorial algebras over strongly F-regular rings to join the collaboration.
 materials_path: /documents/f-regularity-and-divisorial-algebras/
 description: Project materials for F-regularity and finite generation of divisorial algebras, including Lean verifications and AI writeups on related questions.
 keywords: [projects, divisorial algebras, F-regularity, finite generation, Lean]
