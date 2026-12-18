@@ -9,6 +9,6 @@ keywords: [F-signature, F-pure thresholds, Frobenius splitting, Hilbert-Kunz mul
 ---
 ## Scope
 
-This program studies singularities in prime characteristic through Frobenius maps and tight closure. Topics include F-purity, weak and strong F-regularity, test ideals, F-signature, and Hilbert–Kunz multiplicity.
+This program studies singularities in prime characteristic through Frobenius maps and tight closure. Topics include F-purity, weak and strong F-regularity, test ideals, etc.
 
-We also study finite generation of divisorial algebras over strongly F-regular rings and its implications for tight closure and ideal containment.
+We are currently studying finite generation of divisorial algebras over strongly F-regular rings and its implications for tight closure.
